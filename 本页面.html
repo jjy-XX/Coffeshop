@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="咖啡店点单与订单管理系统 · 面向对象课程设计展示页">
+<title>咖啡店点单与订单管理系统 · 交互展示</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+    --bg: #0c0907;
+    --panel: #171210;
+    --panel-2: #1d1713;
+    --line: rgba(255, 255, 255, .08);
+    --text: #f4ece1;
+    --muted: #a69684;
+    --dim: #7c6d5c;
+    --gold: #e2b07a;
+    --gold-2: #c98a55;
+    --amber: #f0c48b;
+    --green: #7fc99a;
+    --red: #e08478;
+    --blue: #8fb5d6;
+    --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(900px 620px at 12% -12%, rgba(226, 176, 122, .15), transparent 62%),
+        radial-gradient(820px 520px at 96% 8%, rgba(170, 95, 52, .13), transparent 58%),
+        radial-gradient(900px 720px at 48% 112%, rgba(120, 80, 50, .13), transparent 62%),
+        linear-gradient(180deg, #0f0b08, #0b0806 58%, #0d0907);
+}
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: rgba(226, 176, 122, .3); color: #fff; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 70px; }
+
+/* ---------- 导航 ---------- */
+.nav-shell {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: 12px 24px 8px;
+    background: linear-gradient(180deg, rgba(12, 9, 7, .94), rgba(12, 9, 7, .62) 72%, transparent);
+    backdrop-filter: blur(10px);
+}
+.nav {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(23, 18, 15, .74);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 44px -26px rgba(0, 0, 0, .95);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 12px 3px 5px;
+    flex-shrink: 0;
+    user-select: none;
+}
+.brand .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #f0c998, #b06a3e);
+    color: #221409;
+    box-shadow: 0 8px 18px -8px rgba(226, 176, 122, .85);
+}
+.brand .mark svg { width: 19px; height: 19px; }
+.brand b { display: block; font-size: 13.5px; line-height: 1.25; letter-spacing: .3px; }
+.brand small { display: block; font-size: 9.5px; letter-spacing: 1.7px; color: var(--dim); text-transform: uppercase; }
+.nav-links { display: flex; gap: 3px; margin-left: auto; flex-wrap: wrap; }
+.nav-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: color .22s, background .22s, box-shadow .22s;
+    white-space: nowrap;
+}
+.nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+.nav-btn[aria-current="page"] {
+    color: #1d1209;
+    background: linear-gradient(135deg, #efc797, #d09260);
+    box-shadow: 0 10px 20px -12px rgba(226, 176, 122, .95);
+    font-weight: 600;
+}
+.nav-cta { margin-left: 4px; }
+
+/* ---------- 按钮 ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s, background .22s, color .22s, border-color .22s;
+}
+.btn:active { transform: translateY(1px) scale(.995); }
+.btn-gold {
+    background: linear-gradient(135deg, #f3cfa3, #d99a63);
+    color: #23150a;
+    box-shadow: 0 16px 32px -18px rgba(226, 176, 122, .95);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -16px rgba(226, 176, 122, 1); }
+.btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .55) 46%, transparent 60%);
+    transform: translateX(-130%);
+    transition: transform .75s ease;
+}
+.btn-gold:hover::after { transform: translateX(130%); }
+.btn-ghost {
+    background: rgba(255, 255, 255, .035);
+    border-color: var(--line);
+    color: var(--text);
+}
+.btn-ghost:hover {
+    border-color: rgba(226, 176, 122, .45);
+    background: rgba(226, 176, 122, .08);
+    transform: translateY(-2px);
+}
+.btn-sm { padding: 9px 15px; font-size: 12.5px; border-radius: 10px; }
+.link-plain {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 13px;
+    border-bottom: 1px dashed rgba(226, 176, 122, .4);
+    cursor: pointer;
+}
+.link-plain:hover { color: #f6d7b0; }
+
+/* ---------- 视图切换 ---------- */
+.view { display: none; }
+.view.is-active { display: block; animation: viewIn .55s cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes viewIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+    margin: 58px 0 22px;
+}
+.section-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.4px; line-height: 1.3; }
+.section-head p { color: var(--muted); font-size: 13.8px; margin-top: 6px; max-width: 620px; }
+.kicker {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* ---------- 首屏 ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: 46px;
+    align-items: center;
+    padding: 58px 0 18px;
+}
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    letter-spacing: 1.1px;
+    color: var(--gold);
+    border: 1px solid rgba(226, 176, 122, .28);
+    background: rgba(226, 176, 122, .07);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+}
+.eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(226, 176, 122, .15);
+    animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(226, 176, 122, .12); }
+    50% { box-shadow: 0 0 0 7px rgba(226, 176, 122, .04); }
+}
+.hero h1 {
+    font-size: clamp(33px, 4.6vw, 54px);
+    line-height: 1.16;
+    letter-spacing: -.8px;
+    font-weight: 800;
+}
+.hero h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #f7dab5, #e0a15c 55%, #c87a4a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.hero .lead { margin-top: 18px; color: var(--muted); font-size: 15.5px; max-width: 560px; }
+.hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.hero-meta { margin-top: 20px; font-size: 12.5px; color: var(--dim); display: flex; gap: 18px; flex-wrap: wrap; }
+.hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.hero-meta svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 34px; }
+.stat {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .01));
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: border-color .25s, transform .25s;
+}
+.stat:hover { border-color: rgba(226, 176, 122, .28); transform: translateY(-3px); }
+.stat b {
+    display: block;
+    font-size: 23px;
+    letter-spacing: -.6px;
+    color: #f8e9d6;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+}
+.stat span { font-size: 11.5px; color: var(--dim); }
+
+/* ---------- 首屏票据 ---------- */
+.ticket {
+    position: relative;
+    border-radius: 22px;
+    padding: 1px;
+    background: linear-gradient(150deg, rgba(226, 176, 122, .6), rgba(255, 255, 255, .07) 42%, rgba(200, 122, 74, .4));
+    box-shadow: 0 44px 84px -44px rgba(0, 0, 0, .98);
+    animation: float 7s ease-in-out infinite;
+}
+.ticket-inner {
+    border-radius: 21px;
+    background: linear-gradient(180deg, #1d1712, #14100d);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+.ticket-inner::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    top: -150px;
+    right: -110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(226, 176, 122, .25), transparent 70%);
+    pointer-events: none;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-1.1deg); }
+    50% { transform: translateY(-10px) rotate(-.3deg); }
+}
+.ticket-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px dashed rgba(255, 255, 255, .13);
+    padding-bottom: 15px;
+    margin-bottom: 8px;
+}
+.ticket-head small { display: block; font-size: 10px; letter-spacing: 2px; color: var(--dim); }
+.ticket-head b { font-size: 14px; letter-spacing: .4px; }
+.ticket-id { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.tline { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); padding: 8px 0; }
+.tline b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tline .spec { font-size: 11.5px; color: var(--dim); display: block; }
+.ticket-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, .13);
+    margin-top: 12px;
+    padding-top: 16px;
+}
+.ticket-total span { font-size: 12.5px; color: var(--dim); }
+.ticket-total b { font-size: 30px; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.ticket-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--dim);
+    border-top: 1px dashed rgba(255, 255, 255, .1);
+    padding-top: 12px;
+}
+.ticket-foot svg { width: 13px; height: 13px; color: var(--green); }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(127, 201, 154, .3);
+    background: rgba(127, 201, 154, .08);
+    color: #a8e0bb;
+    white-space: nowrap;
+}
+.chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+
+/* ---------- 通用卡片 ---------- */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+.card {
+    position: relative;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012));
+    border-radius: 16px;
+    padding: 21px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(226, 176, 122, .32);
+    box-shadow: 0 24px 46px -30px rgba(0, 0, 0, .95);
+}
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(320px 160px at var(--mx, 50%) var(--my, 0%), rgba(226, 176, 122, .11), transparent 70%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+}
+.card:hover::after { opacity: 1; }
+.ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, rgba(226, 176, 122, .18), rgba(226, 176, 122, .04));
+    border: 1px solid rgba(226, 176, 122, .24);
+    color: var(--gold);
+    margin-bottom: 13px;
+}
+.ico svg { width: 20px; height: 20px; }
+.card h3 { font-size: 15px; margin-bottom: 5px; letter-spacing: .1px; }
+.card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ---------- 截图 ---------- */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.shot {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #15100d;
+    cursor: zoom-in;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.shot:hover {
+    transform: translateY(-4px);
+    border-color: rgba(226, 176, 122, .35);
+    box-shadow: 0 26px 50px -32px rgba(0, 0, 0, .95);
+}
+.shot .thumb { position: relative; overflow: hidden; height: 205px; background: linear-gradient(145deg, #241b15, #171210); }
+.shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    filter: saturate(.92);
+    transition: transform .55s cubic-bezier(.22, .8, .2, 1), filter .3s;
+}
+.shot:hover img { transform: scale(1.04); filter: saturate(1); }
+.shot .thumb::after {
+    content: "点击查看大图";
+    position: absolute;
+    inset: auto 10px 10px auto;
+    font-size: 10.5px;
+    color: #f7e8d5;
+    background: rgba(10, 7, 5, .72);
+    border: 1px solid rgba(255, 255, 255, .12);
+    padding: 3px 9px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: .25s;
+}
+.shot:hover .thumb::after { opacity: 1; transform: none; }
+.shot figcaption {
+    padding: 11px 13px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.shot figcaption i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-2);
+    flex-shrink: 0;
+}
+.thumb.missing { display: grid; place-items: center; color: var(--dim); font-size: 12px; }
+.thumb.missing img { display: none; }
+
+/* ---------- 数据严谨性提示 ---------- */
+.rigor {
+    margin-top: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1px solid rgba(127, 201, 154, .2);
+    background: linear-gradient(180deg, rgba(127, 201, 154, .07), rgba(127, 201, 154, .02));
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 12.8px;
+    color: #c3d8c8;
+    line-height: 1.7;
+}
+.rigor svg { width: 18px; height: 18px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+.rigor b { color: #a8e0bb; font-weight: 600; }
+.rigor code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(127, 201, 154, .1);
+    color: #b7e6c6;
+}
+
+/* ---------- 点单实验室 ---------- */
+.calc { display: grid; grid-template-columns: 1.32fr .88fr; gap: 16px; align-items: start; margin-top: 24px; }
+.panel {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012));
+    border-radius: 18px;
+    padding: 22px;
+}
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    margin-bottom: 4px;
+}
+.panel-head h3 { font-size: 15px; letter-spacing: .2px; }
+.panel-head span { font-size: 11.5px; color: var(--dim); }
+.step { display: flex; gap: 13px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .055); }
+.step:last-of-type { border-bottom: none; padding-bottom: 4px; }
+.step-no {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(226, 176, 122, .1);
+    border: 1px solid rgba(226, 176, 122, .24);
+    margin-top: 1px;
+}
+.step-body { flex: 1; min-width: 0; }
+.step-body h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.step-body h4 small { color: var(--dim); font-size: 11px; font-weight: 400; }
+.seg {
+    display: inline-flex;
+    padding: 4px;
+    gap: 4px;
+    background: rgba(0, 0, 0, .3);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    flex-wrap: wrap;
+}
+.seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    padding: 6px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+.seg button:hover { color: var(--text); }
+.seg button.on {
+    background: linear-gradient(135deg, #efc797, #d09260);
+    color: #1d1209;
+    font-weight: 600;
+    box-shadow: 0 8px 16px -12px rgba(226, 176, 122, .95);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip-btn {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .028);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.chip-btn:hover { border-color: rgba(226, 176, 122, .35); color: var(--text); transform: translateY(-1px); }
+.chip-btn.on {
+    border-color: rgba(226, 176, 122, .62);
+    background: rgba(226, 176, 122, .13);
+    color: #f6dcc0;
+}
+.chip-btn .p { font-size: 10.5px; color: var(--dim); }
+.chip-btn.on .p { color: var(--gold); }
+.qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, .25);
+}
+.qty button {
+    width: 38px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    cursor: pointer;
+    transition: .15s;
+}
+.qty button:hover { background: rgba(226, 176, 122, .14); color: var(--gold); }
+.qty input {
+    width: 46px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    text-align: center;
+    font: inherit;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+}
+.qty input:focus { outline: none; }
+.breakdown { margin-top: 4px; border-top: 1px dashed rgba(255, 255, 255, .1); padding-top: 14px; display: grid; gap: 7px; }
+.brow { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.brow b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.brow.total { font-size: 13.5px; color: var(--text); padding-top: 9px; margin-top: 2px; border-top: 1px dashed rgba(255, 255, 255, .1); align-items: baseline; }
+.brow.total b { color: var(--gold); font-size: 21px; }
+.code-line {
+    margin-top: 11px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #bfa88e;
+    background: #0d0907;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 9px;
+    padding: 8px 11px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.code-line .kw { color: #e2b07a; }
+.code-line .cm { color: #6c5d4e; }
+.calc-actions { display: flex; gap: 9px; margin-top: 16px; flex-wrap: wrap; }
+
+/* ---------- 账单 ---------- */
+.bill { position: sticky; top: 84px; }
+.bill-list { display: grid; gap: 9px; margin: 14px 0 4px; max-height: 318px; overflow: auto; padding-right: 2px; }
+.bill-list::-webkit-scrollbar { width: 5px; }
+.bill-list::-webkit-scrollbar-thumb { background: rgba(226, 176, 122, .25); border-radius: 9px; }
+.bill-item {
+    border: 1px solid rgba(255, 255, 255, .07);
+    background: rgba(0, 0, 0, .22);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    animation: viewIn .3s both;
+}
+.bill-item .top { display: flex; justify-content: space-between; gap: 10px; color: var(--text); }
+.bill-item .top b { font-weight: 600; }
+.bill-item .top span { color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bill-item .sub { color: var(--dim); font-size: 11px; margin-top: 3px; display: flex; justify-content: space-between; gap: 8px; }
+.bill-item .rm {
+    border: 0;
+    background: none;
+    color: #b9756a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    padding: 0;
+}
+.bill-item .rm:hover { color: #e69386; text-decoration: underline; }
+.empty {
+    color: var(--dim);
+    font-size: 12.5px;
+    text-align: center;
+    padding: 30px 0;
+    border: 1px dashed rgba(255, 255, 255, .1);
+    border-radius: 12px;
+    line-height: 1.9;
+}
+.empty b { display: block; color: var(--muted); font-size: 13px; }
+.bill-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, .12);
+    padding-top: 14px;
+    margin-top: 12px;
+}
+.bill-total span { font-size: 12.5px; color: var(--dim); }
+.bill-total b { font-size: 28px; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.note { font-size: 11.2px; color: var(--dim); margin-top: 10px; line-height: 1.65; }
+.success-box {
+    margin-top: 12px;
+    border: 1px solid rgba(127, 201, 154, .28);
+    background: rgba(127, 201, 154, .07);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+    color: #b9e2c5;
+    line-height: 1.7;
+    display: none;
+}
+.success-box.show { display: block; animation: viewIn .35s both; }
+.success-box code { font-family: var(--mono); color: #d7f2df; font-size: 11.5px; }
+
+/* ---------- 定价 ---------- */
+.table-wrap { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .02); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+    text-align: left;
+    padding: 13px 16px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    background: rgba(226, 176, 122, .07);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    white-space: nowrap;
+}
+td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, .05); color: var(--muted); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr { transition: background .2s; }
+tbody tr:hover { background: rgba(226, 176, 122, .045); }
+td b { color: var(--text); font-weight: 600; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.formula {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: rgba(226, 176, 122, .1);
+    border: 1px solid rgba(226, 176, 122, .2);
+    color: #f0cfa9;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    white-space: nowrap;
+}
+.sku-row { padding: 10px 16px; border-top: 1px solid rgba(255, 255, 255, .05); background: rgba(0, 0, 0, .18); }
+.sku-row:first-child { border-top: none; }
+.sku-row span { display: inline-block; font-size: 11.5px; color: var(--dim); margin-right: 6px; }
+.sku-row em {
+    font-style: normal;
+    display: inline-block;
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 999px;
+    padding: 2px 9px;
+    margin: 2px 4px 2px 0;
+}
+.bars { display: grid; gap: 13px; margin-top: 18px; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr 72px; gap: 12px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.bar-row b { color: var(--text); font-weight: 600; }
+.bar { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #a85f38, #efc797);
+    transition: width 1.15s cubic-bezier(.22, .8, .2, 1);
+}
+.bar-row b.num { text-align: right; color: var(--gold); font-variant-numeric: tabular-nums; }
+.split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-top: 16px; align-items: start; }
+.split.wide { grid-template-columns: 1.25fr 1fr; }
+
+/* ---------- 状态机 ---------- */
+.fsm { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; align-items: start; }
+.state-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 6px 0 16px; }
+.state {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 10px;
+    background: rgba(255, 255, 255, .022);
+    text-align: center;
+    transition: .28s;
+    position: relative;
+}
+.state .st-dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 auto 9px; background: var(--dim); transition: .28s; }
+.state b { display: block; font-size: 13px; }
+.state span { font-size: 10.5px; color: var(--dim); }
+.state.on {
+    border-color: rgba(226, 176, 122, .6);
+    background: rgba(226, 176, 122, .1);
+    box-shadow: 0 0 0 1px rgba(226, 176, 122, .18), 0 20px 32px -24px rgba(226, 176, 122, .9);
+    transform: translateY(-2px);
+}
+.state.on .st-dot { background: var(--gold); box-shadow: 0 0 0 4px rgba(226, 176, 122, .16); }
+.state.on span { color: var(--gold); }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 11.5px; color: var(--dim); margin-bottom: 6px; }
+.flow code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #cbb49a;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .07);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+.fsm-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+.fsm-actions .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: none; }
+.log {
+    font-family: var(--mono);
+    font-size: 11.3px;
+    background: #0a0705;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    height: 168px;
+    overflow: auto;
+    color: #b9aa98;
+    display: grid;
+    gap: 5px;
+    align-content: start;
+    line-height: 1.6;
+}
+.log::-webkit-scrollbar { width: 5px; }
+.log::-webkit-scrollbar-thumb { background: rgba(226, 176, 122, .25); border-radius: 9px; }
+.log .ok { color: #8fd0a6; }
+.log .err { color: #e69386; }
+.log .info { color: #c9b18c; }
+
+/* ---------- 持久化 ---------- */
+.file-box {
+    background: #0a0705;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 2;
+    color: #a69684;
+    overflow-x: auto;
+    white-space: pre;
+}
+.file-box .ver { color: #8fb5d6; }
+.file-box .ok { color: #a8e0bb; }
+.file-box .gold { color: #efc797; }
+.file-box .cm { color: #5f5348; }
+.kv { display: grid; gap: 8px; margin-top: 4px; }
+.kv-row { display: flex; gap: 10px; align-items: flex-start; font-size: 12.3px; color: var(--muted); }
+.kv-row i {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-size: 10px;
+    color: var(--gold);
+    background: rgba(226, 176, 122, .1);
+    border: 1px solid rgba(226, 176, 122, .2);
+    margin-top: 2px;
+}
+.kv-row b { color: var(--text); }
+
+/* ---------- 类设计 ---------- */
+.classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.cls {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 15px 16px;
+    background: rgba(255, 255, 255, .024);
+    transition: transform .22s, border-color .22s, background .22s;
+}
+.cls:hover { border-color: rgba(226, 176, 122, .32); transform: translateY(-3px); background: rgba(226, 176, 122, .04); }
+.cls .name {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #f0cfa9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.cls p { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.tag { font-size: 9.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid; white-space: nowrap; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+.tag.abs { color: #e2b07a; border-color: rgba(226, 176, 122, .35); background: rgba(226, 176, 122, .08); }
+.tag.sub { color: #8fb5d6; border-color: rgba(143, 181, 214, .3); background: rgba(143, 181, 214, .06); }
+.tag.core { color: #a8e0bb; border-color: rgba(127, 201, 154, .3); background: rgba(127, 201, 154, .06); }
+.inherit { margin: 14px 0 0; }
+.inherit .top { display: flex; justify-content: center; }
+.inherit .stem { height: 24px; width: 1px; margin: 0 auto; background: linear-gradient(180deg, rgba(226, 176, 122, .55), rgba(226, 176, 122, .12)); }
+.inherit .kids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; position: relative; }
+.inherit .kids::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16.66%;
+    right: 16.66%;
+    height: 1px;
+    background: rgba(226, 176, 122, .2);
+}
+.inherit .kid { position: relative; padding-top: 16px; }
+.inherit .kid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 16px;
+    background: rgba(226, 176, 122, .2);
+}
+.tree {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #0a0705;
+    padding: 18px 20px;
+    font-family: var(--mono);
+    font-size: 11.6px;
+    line-height: 1.95;
+    color: #9c8c7a;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+}
+.tree .dir { color: #efc797; }
+.tree .cm { color: #5f5348; }
+.tree .key { color: #a8e0bb; }
+.spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.spec { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: rgba(255, 255, 255, .022); }
+.spec small { display: block; font-size: 10.5px; color: var(--dim); letter-spacing: .6px; }
+.spec b { font-size: 13px; color: var(--text); font-weight: 600; }
+.spec span { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+
+/* ---------- 启动页 ---------- */
+.launch-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.lstep {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 19px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01));
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
+}
+.lstep:hover { transform: translateY(-3px); border-color: rgba(226, 176, 122, .3); }
+.lstep .n { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -2px; color: rgba(226, 176, 122, .22); }
+.lstep h3 { font-size: 14.5px; margin: 8px 0 5px; }
+.lstep p { font-size: 12.3px; color: var(--muted); line-height: 1.65; }
+.launch-panel { margin-top: 14px; }
+.launch-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.launch-tip { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
+.launch-tip b { color: var(--gold); }
+details.faq {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .02);
+    margin-top: 9px;
+    overflow: hidden;
+}
+details.faq summary {
+    cursor: pointer;
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: "＋"; color: var(--gold); transition: transform .2s; font-size: 14px; }
+details.faq[open] summary::after { transform: rotate(45deg); }
+details.faq p { padding: 0 16px 13px; font-size: 12.3px; color: var(--muted); line-height: 1.75; }
+details.faq code { font-family: var(--mono); font-size: 11.5px; color: #e8c9a5; background: rgba(226, 176, 122, .09); padding: 1px 6px; border-radius: 5px; }
+
+/* ---------- 页脚 ---------- */
+footer {
+    margin-top: 66px;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 8px;
+    color: var(--dim);
+    font-size: 11.8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 轻提示 ---------- */
+.toast-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 120;
+    display: grid;
+    gap: 9px;
+    max-width: min(370px, calc(100vw - 40px));
+}
+.toast {
+    border: 1px solid rgba(226, 176, 122, .35);
+    background: rgba(27, 21, 16, .97);
+    backdrop-filter: blur(14px);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-size: 12.5px;
+    box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .95);
+    animation: toastIn .35s cubic-bezier(.22, .8, .2, 1) both;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    line-height: 1.6;
+}
+.toast .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+.toast.ok { border-color: rgba(127, 201, 154, .4); }
+.toast.ok .tdot { background: var(--green); }
+.toast.err { border-color: rgba(224, 132, 120, .48); }
+.toast.err .tdot { background: var(--red); }
+.toast.out { animation: toastOut .3s forwards; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+/* ---------- 弹窗 / 灯箱 ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: none;
+    place-items: center;
+    padding: 22px;
+    background: rgba(6, 4, 3, .8);
+    backdrop-filter: blur(8px);
+}
+.modal.open { display: grid; animation: fadeIn .22s both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-box {
+    width: min(560px, 100%);
+    max-height: 88vh;
+    overflow: auto;
+    border: 1px solid rgba(226, 176, 122, .26);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #1d1712, #14100d);
+    padding: 24px;
+    box-shadow: 0 44px 88px -34px #000;
+    animation: popIn .3s cubic-bezier(.22, .8, .2, 1) both;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal-box h3 { font-size: 17px; margin-bottom: 8px; }
+.modal-box p { font-size: 12.8px; color: var(--muted); line-height: 1.75; }
+.modal-box .mrow { display: flex; gap: 9px; margin-top: 18px; justify-content: flex-end; flex-wrap: wrap; }
+.modal-box .mini-note {
+    margin-top: 12px;
+    border-left: 3px solid var(--gold-2);
+    background: rgba(226, 176, 122, .07);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 11.8px;
+    color: #d6c0a5;
+    line-height: 1.7;
+}
+.lightbox .modal-box { width: min(1000px, 100%); padding: 10px; background: #0d0907; border-color: rgba(255, 255, 255, .12); }
+.lightbox img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px; display: block; background: #000; }
+.lightbox .cap { font-size: 11.8px; color: var(--muted); padding: 9px 8px 3px; display: flex; justify-content: space-between; gap: 10px; }
+.lightbox .cap button {
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    font-size: 11.8px;
+    cursor: pointer;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
+    .ticket { max-width: 430px; margin: 0 auto; }
+    .calc, .split, .split.wide, .fsm { grid-template-columns: 1fr; }
+    .bill { position: static; }
+    .grid-3, .shots, .classes, .launch-steps { grid-template-columns: repeat(2, 1fr); }
+    .state-grid { grid-template-columns: repeat(2, 1fr); }
+    .spec-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+    .wrap { padding: 0 16px 56px; }
+    .nav-shell { padding: 10px 16px 6px; }
+    .nav { flex-wrap: wrap; padding: 8px; }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap table { min-width: 620px; }
+    .brand { padding: 2px 6px; }
+    .nav-links { width: 100%; overflow-x: auto; padding: 3px 2px 1px; flex-wrap: nowrap; margin-left: 0; }
+    .nav-links::-webkit-scrollbar { height: 4px; }
+    .nav-links::-webkit-scrollbar-thumb { background: rgba(226, 176, 122, .25); border-radius: 9px; }
+    .nav-cta { margin-left: 0; }
+    .hero h1 { font-size: 32px; }
+    .hero-actions .btn { width: 100%; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .shots, .classes, .launch-steps, .grid-2 { grid-template-columns: 1fr; }
+    .state-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 44px; }
+    .bar-row { grid-template-columns: 104px 1fr 58px; gap: 8px; font-size: 11.8px; }
+    .spec-grid { grid-template-columns: 1fr 1fr; }
+    .shot .thumb { height: 180px; }
+    .panel { padding: 17px; }
+    footer { flex-direction: column; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+
+</style>
+</head>
+<body>
+<div class="nav-shell">
+    <nav class="nav" aria-label="主导航">
+        <div class="brand">
+            <span class="mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8.5h13v5.2A5.3 5.3 0 0 1 11.7 19H9.3A5.3 5.3 0 0 1 4 13.7V8.5Z"></path>
+                    <path d="M17 9.5h1.8a2.7 2.7 0 0 1 0 5.4H17"></path>
+                    <path d="M8 3.5v2M11 2.5v3M14 3.5v2"></path>
+                </svg>
+            </span>
+            <span>
+                <b>咖啡店点单系统</b>
+                <small>Coffee OOP System</small>
+            </span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <button class="nav-btn" type="button" data-view="overview" aria-current="page">概览</button>
+            <button class="nav-btn" type="button" data-view="lab">点单实验室</button>
+            <button class="nav-btn" type="button" data-view="pricing">定价规则</button>
+            <button class="nav-btn" type="button" data-view="orders">订单档案</button>
+            <button class="nav-btn" type="button" data-view="arch">系统架构</button>
+            <button class="nav-btn" type="button" data-view="launch">快速启动</button>
+        </div>
+        <button class="btn btn-gold btn-sm nav-cta" type="button" data-open="launchTip">启动系统</button>
+    </nav>
+</div>
+<main class="wrap">
+<section class="view is-active" id="view-overview">
+    <div class="hero">
+        <div>
+            <span class="eyebrow"><span class="dot"></span>面向对象课程设计 · 可运行交付版</span>
+            <h1>把一杯咖啡的生意，<br>写进一套<em>完整系统</em></h1>
+            <p class="lead">
+                基于 Python + PySide6 的咖啡店点单与订单管理系统：继承与多态负责计价，
+                文件流负责持久化，状态机与异常处理保障每一步都可追溯。本页可直接双击打开，无需联网。
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-gold" type="button" data-go="lab">进入点单实验室</button>
+                <button class="btn btn-ghost" type="button" data-go="arch">查看系统架构</button>
+            </div>
+            <div class="hero-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"></path></svg>
+                    价格与源码逐行对齐
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"></path></svg>
+                    原子写入，不怕中途中断
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"></path></svg>
+                    全中文异常提示
+                </span>
+            </div>
+            <div class="stats">
+                <div class="stat"><b data-count="9" data-pad="2">09</b><span>职责清晰的类</span></div>
+                <div class="stat"><b data-count="7" data-pad="2">07</b><span>饮品 SKU</span></div>
+                <div class="stat"><b data-count="4" data-pad="2">04</b><span>订单状态</span></div>
+                <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>中文异常提示</span></div>
+            </div>
+        </div>
+
+        <div class="ticket" aria-label="示例订单票据">
+            <div class="ticket-inner">
+                <div class="ticket-head">
+                    <div>
+                        <small>SAMPLE ORDER · 示例票据</small>
+                        <b>咖啡店 · 点单小票</b>
+                    </div>
+                    <span class="chip">已支付</span>
+                </div>
+                <div class="ticket-id">ORD20261209133400001</div>
+                <div style="height:10px"></div>
+                <div class="tline">
+                    <span>珍珠奶茶 <span class="spec">大杯 ×2 · 珍珠 / 布丁</span></span>
+                    <b>¥40.00</b>
+                </div>
+                <div class="tline">
+                    <span>拿铁 <span class="spec">大杯 ×1 · 燕麦奶</span></span>
+                    <b>¥22.00</b>
+                </div>
+                <div class="ticket-total">
+                    <span>合计 · TOTAL</span>
+                    <b>¥62.00</b>
+                </div>
+                <div class="ticket-foot">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"></path></svg>
+                    按 MilkTea / Coffee 的 calc_price() 实际规则计算
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <span class="kicker">Capabilities</span>
+            <h2>六个能力，覆盖课程设计全部要求</h2>
+            <p>从面向对象建模到图形界面，每一项都能在源码目录中找到对应实现。</p>
+        </div>
+        <button class="link-plain" type="button" data-go="arch">查看类设计 →</button>
+    </div>
+    <div class="grid-3">
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 13 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg></div>
+            <h3>继承与多态</h3>
+            <p>Drink 抽象基类定义 calc_price()，奶茶、咖啡、汽水各自覆写；订单汇总时只面向基类调用。</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg></div>
+            <h3>文件流持久化</h3>
+            <p>orders.txt 纯文本存储，先写临时文件再原子替换，逐行容错解析，坏行写入 error.log。</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.5 6h7M18 8.5v7M6 8.5v3.5a4 4 0 0 0 4 4h5.5"></path></svg></div>
+            <h3>订单状态机</h3>
+            <p>待支付 / 已支付 / 已完成 / 已取消，四态转移全部校验，非法操作抛出异常并被界面拦截。</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+            <h3>异常处理</h3>
+            <p>6 类业务异常统一继承 OrderException，界面层捕获后转为中文提示，程序不会崩溃退出。</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"></path></svg></div>
+            <h3>实时联动</h3>
+            <p>切换品类、杯型或加料，单价与预估合计立即刷新；加料最多 3 种且不可重复。</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></div>
+            <h3>桌面图形界面</h3>
+            <p>PySide6 三栏点单页 + 历史订单页 + 菜单栏，统一 QSS 暖色主题，支持按日期与订单号查询。</p>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <span class="kicker">Gallery</span>
+            <h2>运行界面预览</h2>
+            <p>以下图片来自项目 screenshots/ 目录，点击可查看大图。</p>
+        </div>
+    </div>
+    <div class="shots">
+        <figure class="shot" data-caption="点单页 · 三栏布局与实时计价">
+            <div class="thumb"><img src="screenshots/01_点单页.png" alt="点单页截图" loading="lazy"></div>
+            <figcaption><i></i>点单页 · 三栏布局与实时计价</figcaption>
+        </figure>
+        <figure class="shot" data-caption="历史订单页 · 查询与状态管理">
+            <div class="thumb"><img src="screenshots/02_历史订单页.png" alt="历史订单页截图" loading="lazy"></div>
+            <figcaption><i></i>历史订单页 · 查询与状态管理</figcaption>
+        </figure>
+        <figure class="shot" data-caption="加料与实时计价 · 单价与合计同源刷新">
+            <div class="thumb"><img src="screenshots/03_加料与实时计价.png" alt="加料与实时计价截图" loading="lazy"></div>
+            <figcaption><i></i>加料与实时计价 · 同源刷新</figcaption>
+        </figure>
+    </div>
+
+    <div class="rigor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span>
+            <b>数据严谨性：</b>本页价格公式、状态转移与序列化格式均逐行对照
+            <code>src/models/drink.py</code>、<code>order.py</code>、<code>order_manager.py</code>；
+            示例票据的 40.00 与 22.00 可由 <code>12×1.25+2+3</code>、<code>15+4+3</code> 复算验证。
+        </span>
+    </div>
+</section>
+<section class="view" id="view-lab">
+    <div class="section-head">
+        <div>
+            <span class="kicker">Interactive Lab · 点单实验室</span>
+            <h2>现场配一杯，价格实时算</h2>
+            <p>计算逻辑与 Python 中的 calc_price() 完全一致：奶茶用系数、咖啡与汽水用固定加价。切换任意选项，单价与合计立即刷新。</p>
+        </div>
+        <span class="link-plain" data-go="pricing" style="cursor:pointer">查看完整定价规则 →</span>
+    </div>
+
+    <div class="calc">
+        <div class="panel">
+            <div class="panel-head">
+                <h3>配置台</h3>
+                <span>对照 src/models/drink.py</span>
+            </div>
+
+            <div class="step">
+                <div class="step-no">1</div>
+                <div class="step-body">
+                    <h4>选择品类 <small>决定基础价与加料表</small></h4>
+                    <div class="seg" id="segCat" role="group" aria-label="选择品类"></div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-no">2</div>
+                <div class="step-body">
+                    <h4>选择饮品 <small>同一品类共享定价</small></h4>
+                    <div class="chips" id="chipsDrink" role="group" aria-label="选择饮品"></div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-no">3</div>
+                <div class="step-body">
+                    <h4>选择杯型 <small>中杯为基准价</small></h4>
+                    <div class="seg" id="segSize" role="group" aria-label="选择杯型"></div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-no">4</div>
+                <div class="step-body">
+                    <h4>勾选加料 <small id="topHint">每杯最多 3 种，不可重复</small></h4>
+                    <div class="chips" id="chipsTop" role="group" aria-label="选择加料"></div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-no">5</div>
+                <div class="step-body">
+                    <h4>设置数量 <small>数量须为正整数</small></h4>
+                    <div class="qty">
+                        <button type="button" id="btnMinus" aria-label="减少数量">−</button>
+                        <input type="text" id="qtyInput" value="1" inputmode="numeric" aria-label="数量">
+                        <button type="button" id="btnPlus" aria-label="增加数量">＋</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="breakdown" id="breakdown"></div>
+            <div class="code-line" id="formulaLine"></div>
+            <div class="calc-actions">
+                <button class="btn btn-gold" type="button" id="addBill">＋ 加入订单</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="resetCfg">重置配置</button>
+            </div>
+        </div>
+
+        <div class="panel bill">
+            <div class="panel-head">
+                <h3>当前账单</h3>
+                <span id="billCount">0 件</span>
+            </div>
+            <div class="bill-list" id="billList">
+                <div class="empty"><b>账单还是空的</b>在左侧配置饮品后加入订单</div>
+            </div>
+            <div class="success-box" id="successBox"></div>
+            <div class="bill-total">
+                <span>合计 · TOTAL</span>
+                <b id="billTotal">¥0.00</b>
+            </div>
+            <div class="calc-actions" style="margin-top:14px">
+                <button class="btn btn-gold btn-sm" type="button" id="genOrder">生成订单号</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="clearBill">清空账单</button>
+            </div>
+            <p class="note">
+                订单号格式与源码一致：<span class="mono">ORD + 年月日时分秒 + 3 位序号</span>。
+                本页面为纯前端演示，不会写入磁盘；正式数据保存在项目的 data/orders.txt。
+            </p>
+        </div>
+    </div>
+</section>
+<section class="view" id="view-pricing">
+    <div class="section-head">
+        <div>
+            <span class="kicker">Pricing Rules · 定价规则</span>
+            <h2>两套规则，一个多态接口</h2>
+            <p>单杯价格 = 杯型规则下的基础价 + 所选加料加价之和；整单金额为各明细单杯价 × 数量之和。下表与 drink.py 中的实现一一对应。</p>
+        </div>
+        <span class="link-plain" data-go="lab" style="cursor:pointer">去实验室验证 →</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>品类 / 类</th>
+                    <th>基础价</th>
+                    <th>大杯规则</th>
+                    <th>可选加料及加价</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>奶茶</b><br><span class="mono" style="color:var(--dim)">MilkTea</span></td>
+                    <td><b>¥12.00</b></td>
+                    <td><span class="formula">基础价 × 1.25</span></td>
+                    <td>珍珠 +2 · 椰果 +2 · 布丁 +3</td>
+                </tr>
+                <tr>
+                    <td><b>咖啡</b><br><span class="mono" style="color:var(--dim)">Coffee</span></td>
+                    <td><b>¥15.00</b></td>
+                    <td><span class="formula">基础价 + 4</span></td>
+                    <td>浓缩 +4 · 燕麦奶 +3</td>
+                </tr>
+                <tr>
+                    <td><b>汽水</b><br><span class="mono" style="color:var(--dim)">Soda</span></td>
+                    <td><b>¥10.00</b></td>
+                    <td><span class="formula">基础价 + 3</span></td>
+                    <td>柠檬片 +1 · 薄荷 +1</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="sku-row">
+            <span>奶茶 SKU</span><em>珍珠奶茶</em><em>椰果奶茶</em><em>布丁奶茶</em>
+            <span style="margin-left:14px">咖啡 SKU</span><em>美式咖啡</em><em>拿铁</em>
+            <span style="margin-left:14px">汽水 SKU</span><em>可乐</em><em>雪碧</em>
+        </div>
+    </div>
+
+    <div class="split">
+        <div class="panel">
+            <div class="panel-head">
+                <h3>大杯基准价对比</h3>
+                <span>单位：元 · 不含加料</span>
+            </div>
+            <div class="bars">
+                <div class="bar-row">
+                    <span>奶茶 <b>12 × 1.25</b></span>
+                    <div class="bar"><i data-w="75"></i></div>
+                    <b class="num">¥15.00</b>
+                </div>
+                <div class="bar-row">
+                    <span>咖啡 <b>15 + 4</b></span>
+                    <div class="bar"><i data-w="95"></i></div>
+                    <b class="num">¥19.00</b>
+                </div>
+                <div class="bar-row">
+                    <span>汽水 <b>10 + 3</b></span>
+                    <div class="bar"><i data-w="65"></i></div>
+                    <b class="num">¥13.00</b>
+                </div>
+            </div>
+            <p class="note">刻度以 20 元为满格。奶茶采用系数、咖啡与汽水采用固定加价，两种规则刻意不同，用来验证虚函数 calc_price() 确实承担了不同的计算。</p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h3>为什么这样设计</h3>
+                <span>OOP 要点</span>
+            </div>
+            <div class="kv">
+                <div class="kv-row"><i>1</i><span><b>统一接口：</b>订单与界面只调用 <span class="mono">drink.calc_price()</span>，不判断具体饮品种类。</span></div>
+                <div class="kv-row"><i>2</i><span><b>开闭原则：</b>新增饮品只需加一个派生类并在 CATALOG 注册，订单与界面代码不改。</span></div>
+                <div class="kv-row"><i>3</i><span><b>组合优于继承：</b>加料用字典组合进饮品，避免“每种加料组合一个子类”的数量爆炸。</span></div>
+                <div class="kv-row"><i>4</i><span><b>边界校验：</b>每杯加料上限 3 种、不可重复，越界抛 IllegalToppingException。</span></div>
+            </div>
+            <div class="code-line" style="margin-top:14px">
+<span class="kw">class</span> MilkTea(Drink):&nbsp;&nbsp;<span class="cm"># 基础价 12</span><br>
+&nbsp;&nbsp;<span class="kw">def</span> calc_price(self):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;coefficient = 1.25 <span class="kw">if</span> self.size <span class="kw">is</span> CupSize.LARGE <span class="kw">else</span> 1.0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> self.base_price * coefficient + sum(self.toppings.values())
+            </div>
+        </div>
+    </div>
+</section>
+<section class="view" id="view-orders">
+    <div class="section-head">
+        <div>
+            <span class="kicker">Orders & State Machine · 订单档案</span>
+            <h2>每一次状态变更，都必须合法</h2>
+            <p>订单状态机共四个状态，转移由 set_status() 统一校验；非法转移会抛出 InvalidStateException 并给出中文原因。下面的实验台可直接操作。</p>
+        </div>
+    </div>
+
+    <div class="fsm">
+        <div class="panel">
+            <div class="panel-head">
+                <h3>状态机实验台</h3>
+                <span>示例订单 ORD20261209133400001</span>
+            </div>
+            <div class="state-grid">
+                <div class="state on" data-state="待支付"><span class="st-dot"></span><b>待支付</b><span>初始状态</span></div>
+                <div class="state" data-state="已支付"><span class="st-dot"></span><b>已支付</b><span>可完成 / 取消</span></div>
+                <div class="state" data-state="已完成"><span class="st-dot"></span><b>已完成</b><span>终止态</span></div>
+                <div class="state" data-state="已取消"><span class="st-dot"></span><b>已取消</b><span>终止态</span></div>
+            </div>
+            <div class="flow">
+                <code>待支付</code> → <code>已支付</code> → <code>已完成</code>
+                <span style="margin:0 4px">·</span>
+                <code>待支付 / 已支付</code> → <code>已取消</code>
+            </div>
+            <div class="fsm-actions">
+                <button class="btn btn-gold btn-sm" type="button" data-target="已支付">支付</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-target="已完成">完成</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-target="已取消">取消</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="fsmReset">重置</button>
+            </div>
+            <div class="log" id="fsmLog" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h3>文件格式</h3>
+                <span>data/orders.txt</span>
+            </div>
+            <div class="file-box"><span class="ver">COFFEE_ORDER_FILE_V1</span>
+<span class="gold">ORD20261209133400001</span>|2026-12-09T13:34:00|<span class="ok">已支付</span>|40.00|珍珠奶茶×大杯×2×珍珠,布丁
+<span class="gold">ORD20261209133400002</span>|2026-12-09T13:34:00|<span class="ok">已完成</span>|23.00|美式咖啡×大杯×1×浓缩
+<span class="gold">ORD20261209133400003</span>|2026-12-09T13:34:00|<span class="ok">待支付</span>|33.00|可乐×中杯×3×柠檬片</div>
+            <div class="kv" style="margin-top:14px">
+                <div class="kv-row"><i>①</i><span><b>原子写入：</b>先写 orders_*.tmp，再 os.replace 覆盖，避免写一半中断截断历史。</span></div>
+                <div class="kv-row"><i>②</i><span><b>失败回滚：</b>落盘失败会撤销内存中的新订单，绝不出现“订单没了文件也没写”的中间态。</span></div>
+                <div class="kv-row"><i>③</i><span><b>容错读取：</b>逐行校验，坏行跳过并追加到 data/error.log，其余历史照常加载。</span></div>
+                <div class="kv-row"><i>④</i><span><b>订单号规则：</b><span class="mono">ORD + YYYYMMDDHHMMSS + 3 位序号</span>，序号循环并查重。</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"></path><circle cx="18" cy="12" r="2"></circle><circle cx="15" cy="19" r="2"></circle></svg></div>
+            <h3>查询与展示</h3>
+            <p>历史订单页支持按日期或订单号关键字检索；表格展示订单号、时间、状态、明细摘要与金额，选中后显示完整明细。</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 8v9l7 4 7-4V8"></path></svg></div>
+            <h3>删除与一致性</h3>
+            <p>删除订单有二次确认；所有变更立即落盘。重启程序后，历史订单从 orders.txt 完整还原，可在历史订单页验证。</p>
+        </div>
+    </div>
+</section>
+<section class="view" id="view-arch">
+    <div class="section-head">
+        <div>
+            <span class="kicker">Architecture · 系统架构</span>
+            <h2>九个类，各司其职</h2>
+            <p>业务模型不依赖 Qt，界面层只负责装配与展示；新增饮品无需改动订单与界面代码。</p>
+        </div>
+        <span class="link-plain" data-go="orders" style="cursor:pointer">看状态机实现 →</span>
+    </div>
+
+    <div class="classes">
+        <div class="cls">
+            <div class="name">Drink <span class="tag abs">抽象基类</span></div>
+            <p>名称、基础价、杯型、加料集合；声明纯虚 calc_price()。</p>
+        </div>
+        <div class="cls">
+            <div class="name">MilkTea <span class="tag sub">派生类</span></div>
+            <p>基础价 12；大杯按 ×1.25 的系数规则计价。</p>
+        </div>
+        <div class="cls">
+            <div class="name">Coffee <span class="tag sub">派生类</span></div>
+            <p>基础价 15；大杯固定 +4，与奶茶规则不同。</p>
+        </div>
+        <div class="cls">
+            <div class="name">Soda <span class="tag sub">派生类</span></div>
+            <p>基础价 10；大杯固定 +3，加料单价最低。</p>
+        </div>
+        <div class="cls">
+            <div class="name">OrderItem <span class="tag core">组合</span></div>
+            <p>一条明细：饮品 × 数量，line_total() 汇总小计。</p>
+        </div>
+        <div class="cls">
+            <div class="name">Order <span class="tag core">聚合</span></div>
+            <p>聚合明细、计算总额；维护四状态订单状态机。</p>
+        </div>
+        <div class="cls">
+            <div class="name">OrderManager <span class="tag core">持久化</span></div>
+            <p>订单集合管理、原子写入、查询删除、事务回滚。</p>
+        </div>
+        <div class="cls">
+            <div class="name">MainWindow <span class="tag core">界面层</span></div>
+            <p>三栏点单页 + 历史订单页 + 菜单栏，统一异常提示。</p>
+        </div>
+        <div class="cls">
+            <div class="name">OrderException <span class="tag abs">异常族</span></div>
+            <p>6 类异常统一基类：加料、数量、文件、订单、状态。</p>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+        <div class="panel-head">
+            <h3>继承关系</h3>
+            <span>Drink 家族 + 异常家族</span>
+        </div>
+        <div class="inherit">
+            <div class="top">
+                <div class="cls" style="min-width:260px;text-align:center">
+                    <div class="name" style="justify-content:center">Drink <span class="tag abs">ABC</span></div>
+                    <p>calc_price() 为纯虚函数</p>
+                </div>
+            </div>
+            <div class="stem"></div>
+            <div class="kids">
+                <div class="kid"><div class="cls"><div class="name">MilkTea <span class="tag sub">×1.25</span></div><p>奶茶计价</p></div></div>
+                <div class="kid"><div class="cls"><div class="name">Coffee <span class="tag sub">+4</span></div><p>咖啡计价</p></div></div>
+                <div class="kid"><div class="cls"><div class="name">Soda <span class="tag sub">+3</span></div><p>汽水计价</p></div></div>
+            </div>
+        </div>
+        <div class="rigor" style="margin-top:16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span><b>多态调用点：</b>Order.total() 汇总各明细时、界面刷新“实时单价”时，都会通过基类引用调用 <code>calc_price()</code>，不判断具体饮品种类。</span>
+        </div>
+    </div>
+
+    <div class="split wide">
+        <div class="panel">
+            <div class="panel-head">
+                <h3>项目目录</h3>
+                <span>CoffeeShopSystem/</span>
+            </div>
+<pre class="tree"><span class="dir">CoffeeShopSystem/</span>
+├─ main.py                    <span class="cm"># 程序入口</span>
+├─ requirements.txt           <span class="cm"># PySide6&gt;=6.6</span>
+├─ README.md                  <span class="cm"># 项目说明</span>
+├─ 本页面.html                <span class="cm"># 交互展示页（本页）</span>
+├─ 点击启动管理系统.hta       <span class="cm"># 双击直接启动</span>
+├─ 启动咖啡店系统.bat         <span class="cm"># 备用启动脚本</span>
+├─ data/
+│  ├─ orders.txt              <span class="cm"># 订单数据</span>
+│  └─ error.log               <span class="cm"># 坏行日志</span>
+├─ screenshots/               <span class="cm"># 运行截图</span>
+└─ src/
+   ├─ models/                 <span class="cm"># 纯业务模型（无 Qt 依赖）</span>
+   │  ├─ enums.py             <span class="cm"># CupSize / OrderStatus</span>
+   │  ├─ exceptions.py        <span class="cm"># 异常类族</span>
+   │  ├─ drink.py             <span class="key"># 继承与多态计价</span>
+   │  ├─ order.py             <span class="key"># 订单与状态机</span>
+   │  └─ order_manager.py     <span class="key"># 持久化与查询</span>
+   └─ ui/
+      ├─ styles.py            <span class="cm"># QSS 样式</span>
+      └─ main_window.py       <span class="cm"># 主窗口</span></pre>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h3>运行环境</h3>
+                <span>已在本机验证</span>
+            </div>
+            <div class="spec-grid" style="grid-template-columns:1fr 1fr;margin-top:4px">
+                <div class="spec"><small>语言 / 运行时</small><b>Python 3.10+</b><span>开发环境 3.13</span></div>
+                <div class="spec"><small>图形界面</small><b>PySide6</b><span>Qt 6 · ≥ 6.6</span></div>
+                <div class="spec"><small>操作系统</small><b>Windows 10 / 11</b><span>单机桌面应用</span></div>
+                <div class="spec"><small>数据文件</small><b>orders.txt</b><span>纯文本 · UTF-8</span></div>
+            </div>
+            <div class="kv" style="margin-top:16px">
+                <div class="kv-row"><i>A</i><span><b>分层清晰：</b>src/models 不导入任何 Qt 模块，可直接单元测试。</span></div>
+                <div class="kv-row"><i>B</i><span><b>异常统一：</b>业务层只抛异常，界面层统一捕获并转中文提示。</span></div>
+                <div class="kv-row"><i>C</i><span><b>可扩展：</b>新增饮品 = 新派生类 + CATALOG 注册，其余代码零改动。</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="view" id="view-launch">
+    <div class="section-head">
+        <div>
+            <span class="kicker">Getting Started · 快速启动</span>
+            <h2>三步，把系统跑起来</h2>
+            <p>本页面本身可直接双击打开；启动桌面程序需要本机已安装 Python 与 PySide6。</p>
+        </div>
+    </div>
+
+    <div class="launch-steps">
+        <div class="lstep">
+            <div class="n">01</div>
+            <h3>双击启动器</h3>
+            <p>在项目文件夹中双击「点击启动管理系统.hta」，系统主窗口直接出现，无需任何配置。</p>
+        </div>
+        <div class="lstep">
+            <div class="n">02</div>
+            <h3>或使用备用脚本</h3>
+            <p>双击「启动咖啡店系统.bat」同样可以启动，启动时会短暂显示命令行窗口。</p>
+        </div>
+        <div class="lstep">
+            <div class="n">03</div>
+            <h3>关闭即保存</h3>
+            <p>下单后数据写入 data/orders.txt，关闭窗口即退出；重新打开后历史订单完整还原。</p>
+        </div>
+    </div>
+
+    <div class="panel launch-panel">
+        <div class="panel-head">
+            <h3>启动与路径</h3>
+            <span>项目根目录可直接复制</span>
+        </div>
+        <div class="launch-actions">
+            <a class="btn btn-gold" href="点击启动管理系统.hta">▶ 打开启动器（.hta）</a>
+            <a class="btn btn-ghost" href="启动咖啡店系统.bat">备用启动脚本（.bat）</a>
+            <button class="btn btn-ghost" type="button" id="copyPath">复制项目路径</button>
+        </div>
+        <p class="launch-tip">
+            <b>提示：</b>受浏览器安全策略影响，点击上面的 .hta 链接可能只会下载或提示外部打开。
+            若没有直接启动，请回到文件夹，<b>双击「点击启动管理系统.hta」</b> 即可。该启动器通过 Windows 的 mshta 运行，无需浏览器。
+        </p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+        <div class="panel">
+            <div class="panel-head">
+                <h3>安装依赖</h3>
+                <span>首次运行前执行一次</span>
+            </div>
+            <div class="file-box"><span class="cm"># 在项目根目录打开终端</span>
+pip install -r requirements.txt
+
+<span class="cm"># 国内网络较慢时使用清华镜像</span>
+pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
+
+<span class="cm"># 也可以直接运行</span>
+python main.py</div>
+            <p class="note">PySide6 wheel 自带完整 Qt 6 运行库，无需单独安装 Qt。</p>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <h3>常见问题</h3>
+                <span>FAQ</span>
+            </div>
+            <details class="faq">
+                <summary>双击 .hta 没有反应？</summary>
+                <p>确认 <code>main.py</code> 与本页面在同一文件夹；确认 Python 已安装。也可以直接双击 <code>启动咖啡店系统.bat</code>，或在该目录执行 <code>python main.py</code>。</p>
+            </details>
+            <details class="faq">
+                <summary>提示缺少 PySide6 模块？</summary>
+                <p>在项目根目录执行 <code>pip install -r requirements.txt</code>。若使用多个 Python 版本，请确认安装到了启动器调用的那个解释器。</p>
+            </details>
+            <details class="faq">
+                <summary>数据保存在哪里？</summary>
+                <p>订单保存在 <code>data/orders.txt</code>，异常坏行记录在 <code>data/error.log</code>。删除 orders.txt 会清空历史订单。</p>
+            </details>
+            <details class="faq">
+                <summary>本页面图片不显示？</summary>
+                <p>页面通过相对路径读取 <code>screenshots/</code> 目录。请保持本页面与项目文件夹的相对位置不变；单独移动 html 文件会导致图片无法加载。</p>
+            </details>
+        </div>
+    </div>
+</section>
+<footer>
+    <span>咖啡店点单与订单管理系统 · 基于 Qt 6 (PySide6) · 面向对象课程设计</span>
+    <span>本页面为单文件静态展示页，可直接双击打开，无需联网</span>
+</footer>
+</main>
+<div class="modal" id="launchTip" role="dialog" aria-modal="true" aria-labelledby="launchTipTitle">
+    <div class="modal-box">
+        <h3 id="launchTipTitle">启动咖啡店点单系统</h3>
+        <p>系统是 Qt 桌面程序，推荐直接双击项目文件夹里的启动器；下面的按钮在多数浏览器中会下载或提示外部打开。</p>
+        <div class="mini-note">
+            最稳妥的方式：打开 <b>Desktop\CoffeeShopSystem</b> 文件夹，双击 <b>点击启动管理系统.hta</b>。
+            首次运行前请确认已执行 <b>pip install -r requirements.txt</b>。
+        </div>
+        <div class="mrow">
+            <a class="btn btn-gold btn-sm" href="点击启动管理系统.hta">打开启动器（.hta）</a>
+            <a class="btn btn-ghost btn-sm" href="启动咖啡店系统.bat">备用脚本（.bat）</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-close="launchTip">关闭</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览">
+    <div class="modal-box">
+        <img id="lbImg" alt="运行截图大图">
+        <div class="cap">
+            <span id="lbCap"></span>
+            <button type="button" data-close="lightbox">关闭 ✕</button>
+        </div>
+    </div>
+</div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<script>
+/* ==================== 数据：逐行对照 src/models/drink.py ==================== */
+const CATALOG = {
+    奶茶: {
+        base: 12,
+        className: 'MilkTea',
+        drinks: ['珍珠奶茶', '椰果奶茶', '布丁奶茶'],
+        toppings: { '珍珠': 2, '椰果': 2, '布丁': 3 },
+        rule: '基础价 × 1.25'
+    },
+    咖啡: {
+        base: 15,
+        className: 'Coffee',
+        drinks: ['美式咖啡', '拿铁'],
+        toppings: { '浓缩': 4, '燕麦奶': 3 },
+        rule: '基础价 + 4'
+    },
+    汽水: {
+        base: 10,
+        className: 'Soda',
+        drinks: ['可乐', '雪碧'],
+        toppings: { '柠檬片': 1, '薄荷': 1 },
+        rule: '基础价 + 3'
+    }
+};
+const MAX_TOPPINGS = 3;
+const SIZE_LARGE_EXTRA = { '奶茶': null, '咖啡': 4, '汽水': 3 }; // 奶茶用系数，其余固定加价
+
+const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const money = (n) => '¥' + Number(n).toFixed(2);
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const pad = (n, len) => String(n).padStart(len, '0');
+
+/* 当前配置与账单 */
+let sel = { cat: '奶茶', drink: '珍珠奶茶', size: '中杯', tops: [], qty: 1 };
+let bill = [];
+let seq = 0;
+
+/* ==================== 点单实验室：与 calc_price() 同源的计算 ==================== */
+function calcParts() {
+    const c = CATALOG[sel.cat];
+    const large = sel.size === '大杯';
+    const topSum = round2(sel.tops.reduce((sum, t) => sum + c.toppings[t], 0));
+    const base = c.base;
+    let basePart, adjust, formula;
+
+    if (sel.cat === '奶茶') {
+        const coefficient = large ? 1.25 : 1.0;
+        basePart = base * coefficient;
+        adjust = round2(basePart - base);
+        formula = `${base.toFixed(2)} × ${coefficient.toFixed(2)} + ${topSum.toFixed(2)}`;
+    } else {
+        const extra = large ? SIZE_LARGE_EXTRA[sel.cat] : 0;
+        basePart = base + extra;
+        adjust = extra;
+        formula = `${base.toFixed(2)} + ${extra.toFixed(2)} + ${topSum.toFixed(2)}`;
+    }
+    const unit = round2(basePart + topSum);
+    return {
+        c, large, topSum, base, basePart: round2(basePart), adjust, unit, formula,
+        line: round2(unit * sel.qty)
+    };
+}
+
+function renderCats() {
+    $('#segCat').innerHTML = Object.keys(CATALOG).map(cat =>
+        `<button type="button" class="${cat === sel.cat ? 'on' : ''}" data-cat="${cat}">${cat}</button>`
+    ).join('');
+}
+
+function renderDrinks() {
+    $('#chipsDrink').innerHTML = CATALOG[sel.cat].drinks.map(name =>
+        `<button type="button" class="chip-btn ${name === sel.drink ? 'on' : ''}" data-drink="${name}">${name}</button>`
+    ).join('');
+}
+
+function renderSizes() {
+    $('#segSize').innerHTML = ['中杯', '大杯'].map(size =>
+        `<button type="button" class="${size === sel.size ? 'on' : ''}" data-size="${size}">${size}</button>`
+    ).join('');
+}
+
+function renderTops() {
+    const c = CATALOG[sel.cat];
+    $('#chipsTop').innerHTML = Object.entries(c.toppings).map(([name, price]) => {
+        const on = sel.tops.includes(name);
+        return `<button type="button" class="chip-btn ${on ? 'on' : ''}" data-top="${name}">${name}<span class="p">+${money(price)}</span></button>`;
+    }).join('');
+    $('#topHint').textContent = `已选 ${sel.tops.length} / ${MAX_TOPPINGS} 种，不可重复`;
+}
+
+function renderBreakdown() {
+    const p = calcParts();
+    const topLabel = sel.tops.length ? sel.tops.join('、') : '无';
+    $('#breakdown').innerHTML = `
+        <div class="brow"><span>基础价 · ${sel.drink}</span><b>${money(p.base)}</b></div>
+        <div class="brow"><span>${p.large ? '大杯调整（' + p.c.rule + '）' : '中杯基准（不调整）'}</span><b>${p.adjust > 0 ? '+' : ''}${money(p.adjust)}</b></div>
+        <div class="brow"><span>加料（${topLabel}）</span><b>${p.topSum > 0 ? '+' : ''}${money(p.topSum)}</b></div>
+        <div class="brow"><span>单杯价格</span><b>${money(p.unit)}</b></div>
+        <div class="brow"><span>数量</span><b>× ${sel.qty}</b></div>
+        <div class="brow total"><span>预估小计</span><b>${money(p.line)}</b></div>`;
+    $('#formulaLine').innerHTML =
+        `<span class="cm"># ${p.c.className}.calc_price()</span><br>` +
+        `${p.formula} = <span class="kw">${p.unit.toFixed(2)}</span> ` +
+        `<span class="cm">// 单杯</span>`;
+}
+
+function renderBill() {
+    const box = $('#billList');
+    if (!bill.length) {
+        box.innerHTML = '<div class="empty"><b>账单还是空的</b>在左侧配置饮品后加入订单</div>';
+    } else {
+        box.innerHTML = bill.map((it, i) => `
+            <div class="bill-item">
+                <div class="top"><b>${it.drink}</b><span>${money(it.line)}</span></div>
+                <div class="sub">
+                    <span>${it.size} ×${it.qty}${it.tops.length ? ' · ' + it.tops.join('、') : ''}</span>
+                    <button class="rm" type="button" data-rm="${i}">移除</button>
+                </div>
+            </div>`).join('');
+    }
+    $('#billCount').textContent = bill.length + ' 件';
+    const total = round2(bill.reduce((sum, it) => sum + it.line, 0));
+    $('#billTotal').textContent = money(total);
+}
+
+function generateOrderId() {
+    seq = (seq + 1) % 1000;
+    const d = new Date();
+    return 'ORD' + d.getFullYear() + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) +
+        pad(d.getHours(), 2) + pad(d.getMinutes(), 2) + pad(d.getSeconds(), 2) + pad(seq, 3);
+}
+
+function initLab() {
+    if (!$('#segCat')) return;
+    renderCats(); renderDrinks(); renderSizes(); renderTops(); renderBreakdown(); renderBill();
+
+    $('#segCat').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn || btn.dataset.cat === sel.cat) return;
+        sel.cat = btn.dataset.cat;
+        sel.drink = CATALOG[sel.cat].drinks[0];
+        sel.tops = [];
+        renderCats(); renderDrinks(); renderTops(); renderBreakdown();
+    });
+
+    $('#chipsDrink').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-drink]');
+        if (!btn) return;
+        sel.drink = btn.dataset.drink;
+        renderDrinks();
+    });
+
+    $('#segSize').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-size]');
+        if (!btn || btn.dataset.size === sel.size) return;
+        sel.size = btn.dataset.size;
+        renderSizes(); renderBreakdown();
+    });
+
+    $('#chipsTop').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-top]');
+        if (!btn) return;
+        const name = btn.dataset.top;
+        const idx = sel.tops.indexOf(name);
+        if (idx >= 0) {
+            sel.tops.splice(idx, 1);
+        } else if (sel.tops.length >= MAX_TOPPINGS) {
+            toast('每杯最多选择 3 种加料，已达上限', 'err');
+            return;
+        } else {
+            sel.tops.push(name);
+        }
+        renderTops(); renderBreakdown();
+    });
+
+    $('#btnMinus').addEventListener('click', () => {
+        sel.qty = Math.max(1, sel.qty - 1);
+        $('#qtyInput').value = sel.qty;
+        renderBreakdown();
+    });
+    $('#btnPlus').addEventListener('click', () => {
+        sel.qty = Math.min(99, sel.qty + 1);
+        $('#qtyInput').value = sel.qty;
+        renderBreakdown();
+    });
+    $('#qtyInput').addEventListener('change', () => {
+        let v = parseInt($('#qtyInput').value, 10);
+        if (!Number.isFinite(v) || v < 1) v = 1;
+        if (v > 99) v = 99;
+        sel.qty = v;
+        $('#qtyInput').value = v;
+        renderBreakdown();
+    });
+
+    $('#addBill').addEventListener('click', () => {
+        const p = calcParts();
+        bill.push({
+            drink: sel.drink, cat: sel.cat, size: sel.size,
+            tops: [...sel.tops], qty: sel.qty, unit: p.unit, line: p.line
+        });
+        $('#successBox').classList.remove('show');
+        renderBill();
+        toast(`${sel.drink}（${sel.size}）×${sel.qty} 已加入订单`, 'ok');
+    });
+
+    $('#billList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rm]');
+        if (!btn) return;
+        bill.splice(Number(btn.dataset.rm), 1);
+        renderBill();
+    });
+
+    $('#genOrder').addEventListener('click', () => {
+        if (!bill.length) {
+            toast('订单为空，无法提交', 'err');
+            return;
+        }
+        const total = round2(bill.reduce((sum, it) => sum + it.line, 0));
+        const id = generateOrderId();
+        const box = $('#successBox');
+        box.innerHTML = `<b>订单已生成</b> · 合计 ${money(total)}<br><code>${id}</code><br>状态：待支付（本页演示，未写入 orders.txt）`;
+        box.classList.add('show');
+        bill = [];
+        renderBill();
+        toast(`订单已生成：${id} · 合计 ${money(total)}`, 'ok');
+    });
+
+    $('#clearBill').addEventListener('click', () => {
+        if (!bill.length) {
+            toast('账单已经是空的', 'info');
+            return;
+        }
+        bill = [];
+        $('#successBox').classList.remove('show');
+        renderBill();
+        toast('账单已清空', 'info');
+    });
+
+    $('#resetCfg').addEventListener('click', () => {
+        sel = { cat: '奶茶', drink: '珍珠奶茶', size: '中杯', tops: [], qty: 1 };
+        $('#qtyInput').value = '1';
+        renderCats(); renderDrinks(); renderSizes(); renderTops(); renderBreakdown();
+        toast('已恢复默认配置', 'info');
+    });
+}
+
+/* ==================== 订单状态机：对照 order.py ==================== */
+const STATUS_TRANSITIONS = {
+    '待支付': ['已支付', '已取消'],
+    '已支付': ['已完成', '已取消'],
+    '已完成': [],
+    '已取消': []
+};
+const FSM_ORDER_ID = 'ORD20261209133400001';
+let fsmStatus = '待支付';
+
+function fsmLog(message, type = 'info') {
+    const log = $('#fsmLog');
+    if (!log) return;
+    const now = new Date();
+    const time = pad(now.getHours(), 2) + ':' + pad(now.getMinutes(), 2) + ':' + pad(now.getSeconds(), 2);
+    const row = document.createElement('div');
+    row.className = type;
+    row.textContent = `[${time}] ${message}`;
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+}
+
+function renderFSM() {
+    $$('#view-orders .state').forEach(el => {
+        el.classList.toggle('on', el.dataset.state === fsmStatus);
+    });
+}
+
+function transit(target) {
+    if (STATUS_TRANSITIONS[fsmStatus].includes(target)) {
+        const from = fsmStatus;
+        fsmStatus = target;
+        renderFSM();
+        fsmLog(`状态变更成功：${from} → ${target}`, 'ok');
+        toast(`订单状态已更新：${from} → ${target}`, 'ok');
+    } else {
+        const msg = `订单 ${FSM_ORDER_ID} 当前状态为「${fsmStatus}」，不能变更为「${target}」`;
+        fsmLog(msg, 'err');
+        toast(msg, 'err');
+    }
+}
+
+function initFSM() {
+    if (!$('#fsmLog')) return;
+    $$('#view-orders [data-target]').forEach(btn => {
+        btn.addEventListener('click', () => transit(btn.dataset.target));
+    });
+    const reset = $('#fsmReset');
+    if (reset) {
+        reset.addEventListener('click', () => {
+            fsmStatus = '待支付';
+            renderFSM();
+            fsmLog('演示订单已重置为「待支付」', 'info');
+            toast('演示订单已重置为待支付', 'info');
+        });
+    }
+    renderFSM();
+    fsmLog(`已载入示例订单 ${FSM_ORDER_ID}，当前状态：待支付`, 'info');
+}
+
+/* ==================== 视图路由：按钮之间直接跳转 ==================== */
+const VIEWS = ['overview', 'lab', 'pricing', 'orders', 'arch', 'launch'];
+const VIEW_TITLES = {
+    overview: '概览',
+    lab: '点单实验室',
+    pricing: '定价规则',
+    orders: '订单档案',
+    arch: '系统架构',
+    launch: '快速启动'
+};
+const DEFAULT_VIEW = 'overview';
+
+function currentView() {
+    const hash = location.hash.replace('#', '');
+    return VIEWS.includes(hash) ? hash : DEFAULT_VIEW;
+}
+
+function showView(view, first) {
+    if (!VIEWS.includes(view)) view = DEFAULT_VIEW;
+    $$('.view').forEach(sec => sec.classList.toggle('is-active', sec.id === 'view-' + view));
+    $$('.nav-btn').forEach(btn => {
+        if (btn.dataset.view === view) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+    });
+    document.title = `${VIEW_TITLES[view]} · 咖啡店点单与订单管理系统`;
+    if (view === 'pricing') animateBars();
+    if (!first) window.scrollTo(0, 0);
+    const active = $('#view-' + view);
+    if (active) {
+        active.classList.remove('is-active');
+        void active.offsetWidth;
+        active.classList.add('is-active');
+    }
+}
+
+function go(view) {
+    if (location.hash === '#' + view) showView(view, false);
+    else location.hash = view;
+}
+
+function initRouter() {
+    $$('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => go(btn.dataset.view));
+    });
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-go]');
+        if (trigger) {
+            e.preventDefault();
+            go(trigger.dataset.go);
+        }
+    });
+    window.addEventListener('hashchange', () => showView(currentView(), false));
+    if (!location.hash) history.replaceState(null, '', '#overview');
+    showView(currentView(), true);
+}
+
+/* ==================== 通用交互：提示、弹窗、灯箱、复制路径 ==================== */
+function toast(message, type = 'info') {
+    const wrap = $('#toastWrap');
+    if (!wrap) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
+    const dot = document.createElement('span');
+    dot.className = 'tdot';
+    const text = document.createElement('span');
+    text.textContent = message;
+    el.appendChild(dot);
+    el.appendChild(text);
+    wrap.appendChild(el);
+    while (wrap.children.length > 3) wrap.firstElementChild.remove();
+    setTimeout(() => {
+        el.classList.add('out');
+        setTimeout(() => el.remove(), 320);
+    }, 3400);
+}
+
+function openModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('open');
+    if (!$('.modal.open')) document.body.style.overflow = '';
+}
+
+function animateBars() {
+    const bars = $$('#view-pricing .bar i');
+    bars.forEach(bar => { bar.style.width = '0%'; });
+    setTimeout(() => {
+        bars.forEach(bar => { bar.style.width = (bar.dataset.w || 0) + '%'; });
+    }, 80);
+}
+
+async function copyProjectPath() {
+    let path = '';
+    if (location.protocol === 'file:') {
+        path = decodeURIComponent(location.pathname);
+        if (/^\/[A-Za-z]:/.test(path)) path = path.slice(1);
+        path = path.replace(/\//g, '\\').replace(/\\[^\\]+\.html?$/i, '');
+    } else {
+        path = 'C:\\Users\\xjy\\Desktop\\CoffeeShopSystem';
+    }
+    try {
+        await navigator.clipboard.writeText(path);
+        toast('已复制项目路径：' + path, 'ok');
+    } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = path;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            toast('已复制项目路径：' + path, 'ok');
+        } catch (e) {
+            toast('复制失败，请手动复制：' + path, 'err');
+        }
+        ta.remove();
+    }
+}
+
+function initUI() {
+    /* 弹窗 */
+    document.addEventListener('click', (e) => {
+        const opener = e.target.closest('[data-open]');
+        if (opener) {
+            openModal(opener.dataset.open);
+            return;
+        }
+        const closer = e.target.closest('[data-close]');
+        if (closer) {
+            closeModal(document.getElementById(closer.dataset.close));
+        }
+    });
+    $$('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal(modal);
+        });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const open = $('.modal.open');
+            if (open) closeModal(open);
+        }
+    });
+
+    /* 截图灯箱 */
+    $$('.shot').forEach(fig => {
+        fig.addEventListener('click', () => {
+            const img = fig.querySelector('img');
+            if (!img || img.closest('.thumb').classList.contains('missing')) return;
+            $('#lbImg').src = img.getAttribute('src');
+            $('#lbCap').textContent = fig.dataset.caption || '';
+            openModal('lightbox');
+        });
+    });
+
+    /* 图片缺失兜底 */
+    $$('.shot img').forEach(img => {
+        img.addEventListener('error', () => {
+            const thumb = img.parentElement;
+            if (!thumb) return;
+            thumb.classList.add('missing');
+            const note = document.createElement('span');
+            note.textContent = '截图缺失 · 请保持 screenshots/ 目录';
+            thumb.appendChild(note);
+            img.remove();
+        });
+    });
+
+    /* 卡片光晕跟随鼠标 */
+    $$('.card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+            card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+        });
+    });
+
+    /* 数字滚动 */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-count]').forEach(el => {
+        const target = Number(el.dataset.count);
+        const len = Number(el.dataset.pad || 0);
+        const suffix = el.dataset.suffix || '';
+        const format = (value) => (len ? pad(value, len) : String(value)) + suffix;
+        if (reduceMotion) {
+            el.textContent = format(target);
+            return;
+        }
+        const duration = 1100;
+        const start = performance.now();
+        const step = (now) => {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = format(Math.round(target * eased));
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    });
+
+    /* 复制路径 */
+    const copyBtn = $('#copyPath');
+    if (copyBtn) copyBtn.addEventListener('click', copyProjectPath);
+}
+
+initLab();
+initFSM();
+initRouter();
+initUI();
+</script>
+</body>
+</html>
