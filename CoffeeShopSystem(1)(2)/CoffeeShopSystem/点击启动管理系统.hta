@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>正在启动咖啡店点单系统...</title>
+<hta:application
+    id="oHTA"
+    border="none"
+    caption="no"
+    showintaskbar="no"
+    scroll="no"
+    windowstate="minimize"
+/>
+<style>
+    body {
+        margin: 0; height: 100vh;
+        display: flex; align-items: center; justify-content: center;
+        background: #6F4E37; color: #FFFFFF;
+        font-family: "Microsoft YaHei", sans-serif; font-size: 18px;
+    }
+</style>
+</head>
+<body>
+<div>&#9749; 正在启动 咖啡店点单与订单管理系统 ...</div>
+
+<script language="VBScript">
+On Error Resume Next
+
+Dim sh, fso
+Dim baseDir, pyw, py, mainPy, batPath
+
+Set sh  = CreateObject("WScript.Shell")
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+baseDir = sh.CurrentDirectory
+If Not fso.FolderExists(baseDir) Then
+    baseDir = "C:\Users\xjy\Desktop\CoffeeShopSystem"
+End If
+
+mainPy  = baseDir & "\main.py"
+batPath = baseDir & "\启动咖啡店系统.bat"
+pyw = "C:\Users\xjy\AppData\Local\Programs\Python\Python313\pythonw.exe"
+py  = "C:\Users\xjy\AppData\Local\Programs\Python\Python313\python.exe"
+
+If fso.FileExists(mainPy) Then
+    sh.CurrentDirectory = baseDir
+    If fso.FileExists(pyw) Then
+        sh.Run """" & pyw & """ """ & mainPy & """", 0, False
+    ElseIf fso.FileExists(py) Then
+        sh.Run """" & py & """ """ & mainPy & """", 0, False
+    ElseIf fso.FileExists(batPath) Then
+        sh.Run "cmd /c """"" & batPath & """""", 0, False
+    Else
+        sh.Run "pythonw """ & mainPy & """", 0, False
+    End If
+End If
+
+window.close
+</script>
+</body>
+</html>
