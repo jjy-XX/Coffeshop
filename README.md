@@ -20,7 +20,7 @@
 | 项目 | 内容 |
 |------|------|
 | 姓名 | 徐佳怡 |
-| 学号 | 202404312228 |
+| 学号 | （请填写） |
 | 班级 | 数字媒体技术242班 |
 | 课程 | C++程序设计 |
 | 指导教师 | 王培娟 |
@@ -58,9 +58,9 @@
 - Qt 5（含 qmake、windeployqt；本机为 `C:\Users\koi\anaconda3\Library\bin`，脚本会自动检测或回退到 PATH）。
 - 纯前端展示页无需安装任何环境，双击 `本页面.html` 即可打开。
 
-### 2. 启动方式（唯一入口）
+### 2. 一键启动（推荐）
 
-双击项目根目录 **`启动咖啡店系统.bat`**（GBK + CRLF）即可运行：
+双击项目根目录 **`启动咖啡店系统.bat`**（GBK + CRLF）：
 
 1. 回显定价规则、库存余量、订单信息与三种可选优惠策略快照。
 2. 若 `cpp\bin\CoffeeShopSystem.exe` 不存在，自动调用 `build_cpp.bat` 编译并部署 Qt 运行库（含 `zlib.dll`、`libpng16.dll`、`libjpeg.dll` 与 `platforms\qwindows.dll`）。
@@ -69,9 +69,21 @@
 
 > 浏览器点击 `.bat` 只会下载文件，请在项目文件夹中双击运行；若启动器不可用，bat 会回退直接运行 exe。
 
-### 3. 常见问题
+### 3. 手动编译与运行
 
-- **`could not find or load the Qt platform plugin "windows"`**：删除 `cpp\bin\platforms\qwindows.dll` 后重新双击 `启动咖啡店系统.bat`（自动调用 `build_cpp.bat` 重新部署）；bat 内置 `QT_QPA_PLATFORM_PLUGIN_PATH` 回退。
+```bash
+cd /d "C:\Users\koi\Desktop\CoffeeShopSystem2"
+build_cpp.bat                       # 编译主程序、自测与同步服务，并部署 Qt 运行库
+cpp\bin\CoffeeShopSystem.exe        # 启动主程序
+cpp\bin\selftest.exe                # 运行 26 项核心断言自测
+cpp\bin\BatSyncServer.exe           # 单独启动同步服务（双击 bat 时已自动拉起）
+```
+
+`build_cpp.bat` 动态补齐 MSVC / Windows SDK 路径，依次 `qmake` + `nmake` 编译 `CoffeeShopSystem.pro`、`selftest.pro`、`bat_sync_server.pro`，再 `windeployqt` 部署运行库。若提示 `LNK1104 无法打开 selftest.exe / CoffeeShopSystem.exe`，请先结束对应残留进程（或关闭正在运行的主窗口）后重跑。
+
+### 4. 常见问题
+
+- **`could not find or load the Qt platform plugin "windows"`**：重新运行 `build_cpp.bat` 部署 `platforms\qwindows.dll`；bat 内置 `QT_QPA_PLATFORM_PLUGIN_PATH` 回退。
 - **背景图不显示**：确认 `cpp\bin\libjpeg.dll` 与 `cpp\bin\imageformats\qjpeg.dll` 存在（Qt 的 JPEG 插件依赖 `libjpeg.dll`），以及 `screenshots\bg.jpg` 未被移动。
 - **同步失败 / 连接拒绝**：先双击 `启动咖啡店系统.bat` 自动拉起同步服务，或手动运行 `cpp\bin\BatSyncServer.exe` 后再点同步；目标 bat 被占用时关闭旧窗口重试。
 
@@ -93,8 +105,7 @@
 
 ### 3. 菜单栏
 
-- 文件 → 退出（`Ctrl+Q`）；操作 → 清空当前点单 / 提交订单（`Ctrl+S`）；帮助 → 打开交互展示页（`Ctrl+H`）/ 关于。
-- 点单页品牌栏右侧的 **「打开展示页 ↗」** 按钮或帮助菜单的「打开交互展示页」，会用系统默认浏览器打开项目根目录下的 `本页面.html`（C++ 源文件需经 `build_cpp.bat` 编译为 exe 后运行，不能直接双击 `.cpp` 执行）。
+- 文件 → 退出（`Ctrl+Q`）；操作 → 清空当前点单 / 提交订单（`Ctrl+S`）；帮助 → 关于。
 
 ### 4. 展示页与一键同步
 
@@ -239,8 +250,27 @@ CoffeeShopSystem/
 
 ---
 
-## 十二、当前状态与验证
+## 十二、核对发现的差异与遗留
+
+1. **bat 与 HTML 协同边界**：可在 HTML 中点「一键同步到 bat」原地改写启动脚本，但 bat 本身不能直接调用 HTML 中的 JS 函数；同步后的 bat 需关闭旧窗口后重新双击生效。
+2. **图库与导航资源**：画廊 6 张截图等比显示，缺失时才显示占位卡；7 张旧导航 PNG 仍留在 `screenshots/` 但不再加载。
+3. **390px 窄屏**：已给 `.table-wrap` 加横向滚动、表格 `min-width:620px` 并在点单页加固定结算底栏；定价页/订单页/架构页仍需一次真机溢出复测。
+4. **个人信息**：徐佳怡学号栏仍为「（请填写）」，待补全。
+5. **功能保留项**：角色权限模块未实现，页面无对应入口；Mermaid 仍为离线 DOM 渲染 + 源码展示，未接真实渲染库。
+6. **构建占用**：若 `selftest.exe` 被残留进程占用，`build_cpp.bat` 会报 LNK1104，结束该进程后重跑即可；主程序与同步服务已是最新构建，直接双击 bat 不受影响。
+7. **待办**：提交推送本次改动到 Gitee；用 C++ 版重新截图并更新 Word 文档。
+
+---
+
+## 十三、当前状态与验证
 
 - 页面业务逻辑、CONFIG 与价格已与 `cpp/` 源码对齐；示例票据、价格表与订单文件预览均由 CONFIG 驱动，系统订单通过 `/api/orders` 同步。
 - 桌面程序采用「猫咖小栈·点单系统」品牌与 `screenshots/bg.jpg` 背景半透明卡片可视化主题；`libjpeg.dll` 已部署并写入 `build_cpp.bat`，Qt 可正常解码背景图（`2048×1152`）。
 - 主程序、同步服务与启动器均编译/语法校验通过；`selftest.exe` **26 项断言全通过**（含 5/7/10 列订单兼容与坏行容错），页面脚本 `node --check` 通过。
+
+---
+
+## 十四、Git 与 Gitee 托管
+
+代码使用 Git 管理，两人各建分支开发，通过合并请求汇入主分支；提交信息统一为
+`模块: 动作` 形式（如 `drink: 实现 calcPrice 多态计价`），每人不少于 3 次可追溯提交，最终托管于 Gitee。
