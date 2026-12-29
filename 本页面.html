@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="喵咖小栈・点单系统 · MEOW COFFEE · ORDER SYSTEM">
-<title>喵咖小栈・点单系统 · MEOW COFFEE · ORDER SYSTEM</title>
+<meta name="description" content="猫咖小栈·点单系统 · MEOW COFFEE · ORDER SYSTEM">
+<title>猫咖小栈·点单系统 · MEOW COFFEE · ORDER SYSTEM</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -1597,6 +1597,12 @@ html[data-theme="light"] .ticket-mini .tr { color: #4a6d59; }
 html[data-theme="light"] .code-line,
 html[data-theme="light"] .file-box,
 html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 255, 255, .1); }
+/* 日间模式右下角轻提示为深色卡片，文字改白色并加粗以增强可读性 */
+html[data-theme="light"] .toast {
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
 
 /* 键盘焦点可见性与窄屏结算底栏 */
 :focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px; }
@@ -1687,9 +1693,9 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
 <div class="nav-shell">
     <nav class="nav" aria-label="主导航">
         <div class="brand">
-            <span class="mark"><img src="screenshots/logo.PNG" alt="喵咖小栈标识"></span>
+            <span class="mark"><img src="screenshots/logo.PNG" alt="猫咖小栈标识"></span>
             <span>
-                <b>喵咖小栈・点单系统</b>
+                <b>猫咖小栈·点单系统</b>
                 <small>MEOW COFFEE · ORDER SYSTEM</small>
             </span>
         </div>
@@ -1716,10 +1722,10 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
     <div class="hero">
         <div>
             <h1>把一杯咖啡的生意，<br>写进一套<em>完整系统</em></h1>
-            <p class="hero-edition">喵咖小栈・点单系统 · MEOW COFFEE · ORDER SYSTEM</p>
+            <p class="hero-edition">猫咖小栈·点单系统 · MEOW COFFEE · ORDER SYSTEM</p>
             <p class="hero-note tech-only">本页为展示与演示页，桌面程序启动方式见<button class="link-plain" type="button" data-go="arch" data-anchor="arch-run-deploy">“系统架构—运行与部署”</button>。</p>
             <p class="lead">
-                基于 Python + PySide6 的喵咖小栈・点单系统：继承与多态负责计价，
+                基于 C++17 / Qt Widgets 的猫咖小栈·点单系统：继承与多态负责计价，
                 文件流负责持久化，状态机与异常处理保障每一步都可追溯。本页可直接双击打开，无需联网。
             </p>
             <div class="hero-actions">
@@ -1767,7 +1773,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
                 <div class="ticket-head">
                     <div>
                         <small>MEOW COFFEE · ORDER SYSTEM · 示例票据</small>
-                        <b>喵咖小栈・点单系统</b>
+                        <b>猫咖小栈·点单系统</b>
                     </div>
                     <span class="ticket-badge"><svg class="ui-icon" aria-hidden="true"><use href="#i-check"></use></svg>已支付</span>
                 </div>
@@ -1780,7 +1786,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
                 </div>
                 <div class="ticket-foot">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"></path></svg>
-                    按 Drink.calc_price() 模板方法：(基础价 + 加料) × 杯型系数
+                    按 Drink::calcPrice() 模板方法：(基础价 + 加料) × 杯型系数
                 </div>
             </div>
         </div>
@@ -1823,7 +1829,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <div class="card">
             <div class="ico"><svg class="ui-icon" aria-hidden="true"><use href="#i-desktop"></use></svg></div>
             <h3>桌面图形界面</h3>
-            <p>PySide6 三栏点单页 + 历史订单页 + 菜单栏，统一 QSS 暖色主题，支持按日期与订单号查询。</p>
+            <p>C++ / Qt Widgets 三栏点单页 + 历史订单页 + 菜单栏，统一 QSS 暖色主题，支持按日期与订单号查询。</p>
         </div>
     </div>
 
@@ -1907,7 +1913,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
         <span>
             <b>数据严谨性：</b>本页价格公式、状态转移与序列化格式均逐行对照
-            <code>src/models/drink.py</code>、<code>order.py</code>、<code>order_manager.py</code>；
+            <code>cpp/models/drink.cpp</code>、<code>order.cpp</code>、<code>order_manager.cpp</code>；
             <span id="rigorRecalc"></span>以上 6 张运行截图均来自本项目实际运行画面，点击可查看大图。
         </span>
     </div>
@@ -1917,7 +1923,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <div>
             <span class="kicker">Interactive Lab · 点单实验室</span>
             <h2>现场配一杯，价格实时算</h2>
-            <p class="tech-only">计算逻辑与 Python 中 Drink.calc_price() 模板方法完全一致：(基础价 + 加料) × 杯型系数；糖度与冰量只进入明细展示，不参与计价。切换任意选项，单价与合计立即刷新。</p>
+            <p class="tech-only">计算逻辑与 C++ 中 Drink::calcPrice() 模板方法完全一致：(基础价 + 加料) × 杯型系数；糖度与冰量只进入明细展示，不参与计价。切换任意选项，单价与合计立即刷新。</p>
             <p class="guest-only">按饮品基础价与杯型实时计算，糖度、冰量只写入明细，不影响价格。切换任意选项，单价与合计立即刷新。</p>
         </div>
         <button class="link-plain tech-only" type="button" data-go="pricing">查看完整定价规则 →</button>
@@ -1927,7 +1933,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <div class="panel">
             <div class="panel-head">
                 <h3>配置台</h3>
-                <span class="tech-only">对照 src/models/drink.py</span>
+                <span class="tech-only">对照 cpp/models/drink.cpp</span>
                 <span class="guest-only">选好即可加入账单</span>
             </div>
 
@@ -2123,17 +2129,18 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
                 <span>OOP 要点 · 模板方法 + 多态</span>
             </div>
             <div class="kv">
-                <div class="kv-row"><i>1</i><span><b>模板方法：</b>基类 <span class="mono">Drink.calc_price()</span> 固定「先汇总加料、后乘杯型系数」的步骤，三个派生类不再重复算价逻辑。</span></div>
-                <div class="kv-row"><i>2</i><span><b>多态钩子：</b>系数由 <span class="mono">size_coefficient()</span> 提供，子类可覆写它扩展新杯型；新增饮品只需加派生类并在 CATALOG 注册。</span></div>
+                <div class="kv-row"><i>1</i><span><b>模板方法：</b>基类 <span class="mono">Drink::calcPrice()</span> 固定「先汇总加料、后乘杯型系数」的步骤，三个派生类不再重复算价逻辑。</span></div>
+                <div class="kv-row"><i>2</i><span><b>多态钩子：</b>系数由 <span class="mono">sizeCoefficient()</span> 提供，子类可覆写它扩展新杯型；新增饮品只需加派生类并在 catalog() 注册。</span></div>
                 <div class="kv-row"><i>3</i><span><b>组合优于继承：</b>加料用字典组合进饮品，子类只提供基础价与加料白名单，避免“每种加料组合一个子类”的数量爆炸。</span></div>
                 <div class="kv-row"><i>4</i><span><b>边界校验：</b>加料上限 3 种且不可重复，数量限 1–99；越界抛 <span class="mono">InvalidInputException</span> 的子类。</span></div>
             </div>
             <div class="code-line" style="margin-top:14px">
-<span class="kw">class</span> Drink(ABC):&nbsp;&nbsp;<span class="cm"># 抽象基类 · 模板方法</span><br>
-&nbsp;&nbsp;<span class="kw">def</span> size_coefficient(self):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span id="codeLargeCoef"></span> <span class="kw">if</span> self.size <span class="kw">is</span> CupSize.LARGE <span class="kw">else</span> <span id="codeMediumCoef"></span><br>
-&nbsp;&nbsp;<span class="kw">def</span> calc_price(self):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> round((self.base_price + sum(self.toppings.values())) * self.size_coefficient(), 2)
+<span class="kw">class</span> Drink {&nbsp;&nbsp;<span class="cm">// 抽象基类 · 模板方法（C++17）</span><br>
+&nbsp;&nbsp;<span class="kw">virtual double</span> sizeCoefficient() <span class="kw">const</span> = <span class="kw">0</span>;<br>
+&nbsp;&nbsp;<span class="kw">double</span> calcPrice() <span class="kw">const</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> round2((basePrice_ + toppingSum()) * sizeCoefficient());<br>
+&nbsp;&nbsp;}<br>
+};&nbsp;&nbsp;<span class="cm">// 大杯 <span id="codeLargeCoef"></span> / 中杯 <span id="codeMediumCoef"></span></span>
             </div>
         </div>
     </div>
@@ -2143,7 +2150,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <div>
             <span class="kicker">Orders & State Machine · 订单档案</span>
             <h2>每一次状态变更，都必须合法</h2>
-            <p>订单状态机共四个状态，转移由 set_status() 统一校验；非法转移会抛出 InvalidStateException 并给出中文原因。下面的实验台可直接操作。</p>
+            <p>订单状态机共四个状态，转移由 Order::setStatus() 统一校验；非法转移会抛出 InvalidStateException 并给出中文原因。下面的实验台可直接操作。</p>
         </div>
     </div>
 
@@ -2354,22 +2361,22 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
     <div class="section-head">
         <div>
             <span class="kicker">Statistics · 统计报表</span>
-            <h2>演示数据快照</h2>
-            <p>含内置 3 条演示订单与本次会话提交，使用页面内条形展示；不代表磁盘 orders.txt 全量，不引入外部图表库。</p>
+            <h2>系统订单经营快照</h2>
+            <p>读取桌面程序落盘的 <code>data/orders.txt</code>（通过 <code>/api/orders</code> 每 3 秒同步），展示订单总数与订单总额；不引入外部图表库。</p>
         </div>
         <button class="link-plain" type="button" data-go="lab">去点单产生数据 →</button>
     </div>
 
     <div class="grid-3">
-        <div class="card stat-click" id="statOrdersCard" role="button" tabindex="0" aria-label="查看当日每一笔订单明细">
+        <div class="card stat-click" id="statOrdersCard" role="button" tabindex="0" aria-label="查看系统订单明细">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"></path><circle cx="18" cy="12" r="2"></circle></svg></div>
-            <h3>当日订单数</h3>
+            <h3>订单总数</h3>
             <p class="big" id="statOrders">00</p>
-            <p>含演示订单 · <span class="stat-hint">点击查看每笔订单</span></p>
+            <p>来自系统落盘订单 · <span class="stat-hint">点击查看每笔订单</span></p>
         </div>
         <div class="card">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.6h-3a1.8 1.8 0 0 0 0 3.6h4"></path></svg></div>
-            <h3>当日销售额</h3>
+            <h3>订单总额</h3>
             <p class="big" id="statSales">¥0.00</p>
             <p>已提交订单合计，含优惠</p>
         </div>
@@ -2384,7 +2391,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
     <div class="panel" style="margin-top:14px">
         <div class="panel-head">
             <h3>热销品类 Top3</h3>
-            <span>演示数据 · 按杯数</span>
+            <span>系统订单 · 按杯数</span>
         </div>
         <div class="bars" id="statBars"></div>
     </div>
@@ -2402,7 +2409,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
     <div class="classes">
         <div class="cls">
             <div class="name">Drink <span class="tag abs">抽象基类</span></div>
-            <p>名称、基础价、杯型、加料集合；模板方法 calc_price() 统一算价。</p>
+            <p>名称、基础价、杯型、加料集合；模板方法 calcPrice() 统一算价。</p>
         </div>
         <div class="cls">
             <div class="name">MilkTea <span class="tag sub">派生类</span></div>
@@ -2418,7 +2425,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         </div>
         <div class="cls">
             <div class="name">OrderItem <span class="tag core">组合</span></div>
-            <p>一条明细：饮品 × 数量，line_total() 汇总小计。</p>
+            <p>一条明细：饮品 × 数量，lineTotal() 汇总小计。</p>
         </div>
         <div class="cls">
             <div class="name">Order <span class="tag core">聚合</span></div>
@@ -2447,7 +2454,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
             <div class="top">
                 <div class="cls" style="min-width:260px;text-align:center">
                     <div class="name" style="justify-content:center">Drink <span class="tag abs">ABC</span></div>
-                    <p>calc_price() 为模板方法 · size_coefficient() 为可覆写钩子</p>
+                    <p>calcPrice() 为模板方法 · sizeCoefficient() 为可覆写钩子</p>
                 </div>
             </div>
             <div class="stem"></div>
@@ -2459,7 +2466,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         </div>
         <div class="rigor" style="margin-top:16px">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
-            <span><b>多态调用点：</b>Order.total() 汇总各明细时、界面刷新“实时单价”时，都通过基类引用调用 <code>calc_price()</code> 模板方法；步骤由基类固定，系数经可覆写的 <code>size_coefficient()</code> 取得，基础价与加料白名单由各派生类提供。</span>
+            <span><b>多态调用点：</b>Order::total() 汇总各明细时、界面刷新“实时单价”时，都通过基类引用调用 <code>calcPrice()</code> 模板方法；步骤由基类固定，系数经可覆写的 <code>sizeCoefficient()</code> 取得，基础价与加料白名单由各派生类提供。</span>
         </div>
     </div>
 
@@ -2470,26 +2477,27 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
                 <span>CoffeeShopSystem/</span>
             </div>
 <pre class="tree"><span class="dir">CoffeeShopSystem/</span>
-├─ main.py                    <span class="cm"># 程序入口</span>
-├─ requirements.txt           <span class="cm"># PySide6&gt;=6.6</span>
+├─ build_cpp.bat              <span class="cm"># 编译并部署 Qt 运行库</span>
+├─ 启动咖啡店系统.bat         <span class="cm"># 双击启动（自动拉起同步服务）</span>
 ├─ README.md                  <span class="cm"># 项目说明</span>
 ├─ 本页面.html                <span class="cm"># 交互展示页（本页）</span>
-├─ 启动咖啡店系统.bat         <span class="cm"># 双击启动桌面程序</span>
+├─ cpp/
+│  ├─ main.cpp                <span class="cm"># 程序入口：装配 Main</span>
+│  ├─ CoffeeShopSystem.pro    <span class="cm"># qmake 工程文件</span>
+│  ├─ models/                 <span class="key"># 业务模型（仅依赖 QtCore）</span>
+│  │  ├─ enums.h              <span class="cm"># CupSize / OrderStatus / DiscountStrategy</span>
+│  │  ├─ exceptions.h         <span class="cm"># 异常类族</span>
+│  │  ├─ drink.cpp/.h         <span class="key"># 模板方法与多态计价</span>
+│  │  ├─ order.cpp/.h         <span class="key"># 订单、优惠策略与状态机</span>
+│  │  └─ order_manager.cpp/.h <span class="key"># 持久化、查询与事务回滚</span>
+│  ├─ ui/                     <span class="cm"># main_window + styles(QSS)</span>
+│  └─ tools/                  <span class="cm"># bat_sync_server / selftest</span>
 ├─ data/
 │  ├─ orders.txt              <span class="cm"># 订单数据</span>
 │  ├─ inventory.txt           <span class="cm"># 原料余量</span>
+│  ├─ bat_sync_info.json      <span class="cm"># 同步状态快照</span>
 │  └─ error.log               <span class="cm"># 坏行日志</span>
-├─ screenshots/               <span class="cm"># 运行截图</span>
-└─ src/
-   ├─ models/                 <span class="cm"># 纯业务模型（无 Qt 依赖）</span>
-   │  ├─ enums.py             <span class="cm"># CupSize / OrderStatus</span>
-   │  ├─ exceptions.py        <span class="cm"># 异常类族</span>
-   │  ├─ drink.py             <span class="key"># 模板方法与多态计价</span>
-   │  ├─ order.py             <span class="key"># 订单与状态机</span>
-   │  └─ order_manager.py     <span class="key"># 持久化与查询</span>
-   └─ ui/
-      ├─ styles.py            <span class="cm"># QSS 样式</span>
-      └─ main_window.py       <span class="cm"># 主窗口</span></pre>
+└─ screenshots/               <span class="cm"># logo、bg.jpg 与 6 张运行截图</span></pre>
         </div>
 
         <div class="panel">
@@ -2498,15 +2506,15 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
                 <span>已在本机验证</span>
             </div>
             <div class="spec-grid" style="grid-template-columns:1fr 1fr;margin-top:4px">
-                <div class="spec"><small>语言 / 运行时</small><b>Python 3.10+</b><span>开发环境 3.13</span></div>
-                <div class="spec"><small>图形界面</small><b>PySide6</b><span>Qt 6 · ≥ 6.6</span></div>
+                <div class="spec"><small>语言 / 标准</small><b>C++17</b><span>MSVC 2022 · qmake</span></div>
+                <div class="spec"><small>图形界面</small><b>Qt 5 Widgets</b><span>windeployqt 自动部署</span></div>
                 <div class="spec"><small>操作系统</small><b>Windows 10 / 11</b><span>单机桌面应用</span></div>
                 <div class="spec"><small>数据文件</small><b>orders.txt</b><span>纯文本 · UTF-8</span></div>
             </div>
             <div class="kv" style="margin-top:16px">
-                <div class="kv-row"><i>A</i><span><b>分层清晰：</b>src/models 不导入任何 Qt 模块，可直接单元测试。</span></div>
+                <div class="kv-row"><i>A</i><span><b>分层清晰：</b>cpp/models 只依赖 QtCore，与界面层分离，附 selftest.exe 断言自测。</span></div>
                 <div class="kv-row"><i>B</i><span><b>异常统一：</b>业务层只抛异常，界面层统一捕获并转中文提示。</span></div>
-                <div class="kv-row"><i>C</i><span><b>可扩展：</b>新增饮品 = 新派生类 + CATALOG 注册，其余代码零改动。</span></div>
+                <div class="kv-row"><i>C</i><span><b>可扩展：</b>新增饮品 = 新派生类 + catalog() 注册，其余代码零改动。</span></div>
             </div>
         </div>
     </div>
@@ -2515,7 +2523,7 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <div>
             <span class="kicker">Getting Started · 运行与部署</span>
             <h2>运行与部署</h2>
-            <p>本页面本身可直接双击打开；启动桌面程序需要本机已安装 Python 与 PySide6。</p>
+            <p>本页面本身可直接双击打开；桌面程序为 C++17 / Qt Widgets，双击 bat 自动补齐运行库并拉起同步服务。</p>
         </div>
     </div>
 
@@ -2524,17 +2532,17 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
         <div class="lstep">
             <div class="n">01</div>
             <h3>双击启动脚本</h3>
-            <p>在项目文件夹中双击「启动咖啡店系统.bat」，自动检测 Python 并启动系统主窗口，无需任何配置。</p>
+            <p>在项目文件夹中双击「启动咖啡店系统.bat」，自动拉起同步服务并启动「猫咖小栈·点单系统」主窗口。</p>
         </div>
         <div class="lstep">
             <div class="n">02</div>
-            <h3>或使用命令行</h3>
-            <p>在该目录打开终端执行 <code>python main.py</code>，适合需要查看报错信息时使用。</p>
+            <h3>首次自动编译</h3>
+            <p>若 <code>cpp\bin\CoffeeShopSystem.exe</code> 不存在，自动调用 <code>build_cpp.bat</code> 补齐 MSVC/SDK 路径并部署 Qt 运行库。</p>
         </div>
         <div class="lstep">
             <div class="n">03</div>
             <h3>关闭即保存</h3>
-            <p>下单后数据写入 data/orders.txt，关闭窗口即退出；重新打开后历史订单完整还原。</p>
+            <p>下单后数据写入 data/orders.txt，关闭窗口即退出；重新打开后历史订单、优惠策略与订单信息完整还原。</p>
         </div>
     </div>
 
@@ -2543,39 +2551,45 @@ html[data-theme="light"] .tree { background: #1a1410; border-color: rgba(255, 25
             <h3>启动与路径</h3>
             <span>项目根目录可直接复制</span>
         </div>
-        <p class="launch-tip">系统是 Qt 桌面程序，双击项目文件夹里的「启动咖啡店系统.bat」即可启动；同步后的 bat 会显示定价、库存与订单信息（堂食 / 外带 / 桌号 / 备注）。</p>
+        <p class="launch-tip">系统是 C++ / Qt 桌面程序，双击项目文件夹里的「启动咖啡店系统.bat」即可启动；同步后的 bat 会显示定价、库存、订单信息与三种可选优惠策略（桌面程序可单选）。</p>
         <div class="mini-note">
-            原地更新：先在项目根目录运行 <code>python bat_sync_server.py</code>（可点下方按钮复制命令），
-            再在「定价规则」或「库存管理」点 <b>一键同步到 bat</b>，即可直接改写已有的 <b>启动咖啡店系统.bat</b>；
-            双击启动后，bat 窗口与程序状态栏都会显示同步的订单信息。首次运行前请确认已执行 <b>pip install -r requirements.txt</b>。
+            原地更新：双击 bat 会自动启动同步服务 <code>cpp\bin\BatSyncServer.exe</code>（127.0.0.1:8765），
+            再在「定价规则」或「库存管理」点 <b>一键同步到 bat</b>，即可直接改写已有的 <b>启动咖啡店系统.bat</b> 与 <code>data/bat_sync_info.json</code>；
+            关闭旧 bat 窗口后重新双击即可看到最新内容，桌面程序状态栏也会实时刷新。
         </div>
         <div class="launch-actions">
-            <button class="btn btn-gold" type="button" id="copyLaunchCmd">复制启动命令</button>
-            <button class="btn btn-ghost" type="button" id="copyBatPath">复制启动脚本路径</button>
+            <button class="btn btn-gold" type="button" id="copyBatPath">复制启动脚本路径</button>
             <button class="btn btn-ghost" type="button" id="copyPath">复制项目路径</button>
-            <button class="btn btn-ghost" type="button" id="copySyncCmd">复制同步服务命令</button>
         </div>
         <p class="launch-tip">
             <b>答辩现场建议：</b>浏览器直接点击 .bat 只会下载，不会启动程序。请回到项目文件夹
-            <b>双击「启动咖啡店系统.bat」</b>启动，或在终端粘贴上方复制的 <span class="mono">python main.py</span> 启动。
+            <b>双击「启动咖啡店系统.bat」</b>启动。
         </p>
+    </div>
+
+    <div class="section-head" style="margin-top:18px">
+        <div>
+            <span class="kicker">One-Click Sync · 一键同步架构</span>
+            <h2>一键同步到 bat 的四步链路</h2>
+            <p>展示页改定价/库存 → 本地同步服务原地改写 GBK+CRLF 的 bat → 桌面程序监听同步状态 → 实时重建目录与库存。</p>
+        </div>
+    </div>
+    <div class="launch-steps">
+        <div class="lstep"><div class="n">01</div><h3>展示页生成 bat</h3><p>「一键同步到 bat」把 CONFIG 与生效库存编码为 GBK + CRLF 文本，POST 到 <code>/api/bat</code>。</p></div>
+        <div class="lstep"><div class="n">02</div><h3>同步服务原地写入</h3><p><code>BatSyncServer.exe</code> 校验 base64 与 JSON，覆盖原 <code>启动咖啡店系统.bat</code>，并写出 <code>data/bat_sync_info.json</code>。</p></div>
+        <div class="lstep"><div class="n">03</div><h3>签名比对</h3><p>C++ 主窗口用 <code>QTimer</code> 每 1.5s 按完整状态签名比对，发现变化即调用 <code>applySyncedConfig()</code>。</p></div>
+        <div class="lstep"><div class="n">04</div><h3>目录与库存生效</h3><p>重建 <code>catalog()</code> 与 <code>data/inventory.txt</code>，增删品类/饮品与补货即时生效，删除品类同步移除原料。</p></div>
     </div>
 
     <div class="grid-2" style="margin-top:14px">
         <div class="panel">
             <div class="panel-head">
-                <h3>安装依赖</h3>
-                <span>首次运行前执行一次</span>
+                <h3>启动方式</h3>
+                <span>唯一入口</span>
             </div>
-            <div class="file-box"><span class="cm"># 在项目根目录打开终端</span>
-pip install -r requirements.txt
-
-<span class="cm"># 国内网络较慢时使用清华镜像</span>
-pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
-
-<span class="cm"># 也可以直接运行</span>
-python main.py</div>
-            <p class="note">PySide6 wheel 自带完整 Qt 6 运行库，无需单独安装 Qt。</p>
+            <div class="file-box"><span class="cm"># 在项目文件夹中双击即可启动</span>
+启动咖啡店系统.bat</div>
+            <p class="note">若 <code>cpp\bin\CoffeeShopSystem.exe</code> 不存在，启动脚本会自动调用 <code>build_cpp.bat</code> 补齐 MSVC / Windows SDK 路径并用 windeployqt 部署 Qt 运行库与平台插件；bat 内置 QT_QPA_PLATFORM_PLUGIN_PATH 回退。</p>
         </div>
         <div class="panel">
             <div class="panel-head">
@@ -2583,20 +2597,24 @@ python main.py</div>
                 <span>FAQ</span>
             </div>
             <details class="faq">
-                <summary>双击 .bat 没有反应？</summary>
-                <p>确认 <code>main.py</code> 与 <code>启动咖啡店系统.bat</code> 在同一文件夹；确认 Python 已安装且已执行 <code>pip install -r requirements.txt</code>。也可以在该目录执行 <code>python main.py</code> 查看具体报错。</p>
+                <summary>提示 could not find or load the Qt platform plugin "windows"？</summary>
+                <p>删除 <code>cpp\bin\platforms\qwindows.dll</code> 后重新双击「启动咖啡店系统.bat」（自动调用 <code>build_cpp.bat</code> 重新部署）；bat 内置 <code>QT_QPA_PLATFORM_PLUGIN_PATH</code> 回退。</p>
             </details>
             <details class="faq">
-                <summary>提示缺少 PySide6 模块？</summary>
-                <p>在项目根目录执行 <code>pip install -r requirements.txt</code>。若使用多个 Python 版本，请确认安装到了启动器调用的那个解释器。</p>
+                <summary>点「一键同步到 bat」提示连接失败？</summary>
+                <p>先双击项目根目录的「启动咖啡店系统.bat」（自动拉起 <code>cpp\bin\BatSyncServer.exe</code> 并监听 127.0.0.1:8765），再点同步；同步只更新项目根目录的 bat。</p>
+            </details>
+            <details class="faq">
+                <summary>原地覆盖写入失败？</summary>
+                <p>关闭正在运行的旧 bat 窗口与同步服务后重试；服务端对目标被占用提供原地覆盖兜底。</p>
+            </details>
+            <details class="faq">
+                <summary>双击 bat 弹出乱码控制台？</summary>
+                <p>同步服务已调用 <code>SetConsoleOutputCP(CP_UTF8)</code>，bat 统一 GBK + CRLF；如仍见旧快照，请重新点「一键同步到 bat」生成最新脚本。</p>
             </details>
             <details class="faq">
                 <summary>数据保存在哪里？</summary>
-                <p>订单保存在 <code>data/orders.txt</code>，异常坏行记录在 <code>data/error.log</code>。删除 orders.txt 会清空历史订单。</p>
-            </details>
-            <details class="faq">
-                <summary>原料余量保存在哪里？</summary>
-                <p>原料余量保存在 <code>data/inventory.txt</code>，提交订单按配方扣减、取消订单回补库存与手动补货都会更新该文件。</p>
+                <p>订单保存在 <code>data/orders.txt</code>（含优惠策略、已减金额、就餐方式、桌号、备注，兼容旧 5/7 列），异常坏行记录在 <code>data/error.log</code>；原料余量在 <code>data/inventory.txt</code>。</p>
             </details>
             <details class="faq">
                 <summary>本页面图片不显示？</summary>
@@ -2610,7 +2628,7 @@ python main.py</div>
     <div class="footer-inner">
         <div class="footer-brand">
             <svg class="ui-icon" aria-hidden="true"><use href="#i-paw"></use></svg>
-            <span><b>喵咖小栈・点单系统</b><small>MEOW COFFEE · ORDER SYSTEM</small></span>
+            <span><b>猫咖小栈·点单系统</b><small>MEOW COFFEE · ORDER SYSTEM</small></span>
         </div>
         <span class="footer-note">离线单页 · 本地数据演示</span>
         <div class="footer-links" aria-hidden="true">
@@ -2737,12 +2755,25 @@ const DEFAULT_CONFIG = {
         ]
     },
     initialOrders: [
-        { id: 'ORD20261209133400001', time: '2026-12-09T13:34:00', status: '已支付', modeText: '堂食',
-          items: [{ drinkId: 'pearl_milk_tea', size: '大杯', qty: 2, toppingIds: ['pearl', 'pudding'] }] },
-        { id: 'ORD20261209133400002', time: '2026-12-09T13:34:00', status: '已完成', modeText: '外带',
+        { id: 'ORD20261209133400004', time: '2026-12-09T13:34:00', status: '已支付', modeText: '堂食', strategy: '正常价', saving: 0, total: 22.50,
+          items: [{ drinkId: 'latte', size: '大杯', qty: 1, toppingIds: ['oat_milk'] }] },
+        { id: 'ORD20261209133400003', time: '2026-12-09T13:34:00', status: '待支付', modeText: '堂食', strategy: '正常价', saving: 0, total: 33.00,
+          items: [{ drinkId: 'cola', size: '中杯', qty: 3, toppingIds: ['lemon'] }] },
+        { id: 'ORD20261209133400002', time: '2026-12-09T13:34:00', status: '已完成', modeText: '堂食', strategy: '正常价', saving: 0, total: 23.75,
           items: [{ drinkId: 'americano', size: '大杯', qty: 1, toppingIds: ['espresso'] }] },
-        { id: 'ORD20261209133400003', time: '2026-12-09T13:34:00', status: '待支付', modeText: '堂食',
-          items: [{ drinkId: 'cola', size: '中杯', qty: 3, toppingIds: ['lemon'] }] }
+        { id: 'ORD20261209133400001', time: '2026-12-09T13:34:00', status: '已支付', modeText: '堂食', strategy: '正常价', saving: 0, total: 42.50,
+          items: [{ drinkId: 'pearl_milk_tea', size: '大杯', qty: 2, toppingIds: ['pearl', 'pudding'] }] },
+        { id: 'ORD20261229175835005', time: '2026-12-29T17:55:07', status: '已完成', modeText: '堂食', strategy: '正常价', saving: 0, total: 47.50,
+          items: [{ drinkId: 'americano', size: '大杯', qty: 2, toppingIds: ['espresso'] }] },
+        { id: 'ORD20261229192308006', time: '2026-12-29T19:22:31', status: '已完成', modeText: '堂食', strategy: '时段价同品类第二杯半价', saving: 8.50, total: 25.50,
+          items: [{ drinkId: 'pudding_milk_tea', size: '中杯', qty: 2, toppingIds: ['pudding', 'coconut'] }] },
+        { id: 'ORD20261229192548007', time: '2026-12-29T19:23:09', status: '待支付', modeText: '堂食', strategy: '时段价同品类第二杯半价', saving: 0, total: 12.00,
+          items: [{ drinkId: 'coconut_milk_tea', size: '中杯', qty: 1, toppingIds: [] }] },
+        { id: 'ORD20261229193106009', time: '2026-12-29T19:30:33', status: '已支付', modeText: '堂食', strategy: '会员价九折', saving: 4.10, total: 36.90,
+          items: [
+              { drink: '荔枝果茶', catName: '果茶', size: '中杯', qty: 2, tops: [], unit: 15, line: 30 },
+              { drink: '葡萄牛奶', catName: '牛奶', size: '中杯', qty: 1, tops: ['燕麦奶'], unit: 11, line: 11 }
+          ] }
     ]
 };
 
@@ -2760,7 +2791,8 @@ function loadConfig() {
             !Array.isArray(saved.categories) || !Array.isArray(saved.drinks)) {
             return cloneConfig(DEFAULT_CONFIG);
         }
-        return { ...cloneConfig(DEFAULT_CONFIG), ...saved };
+        return { ...cloneConfig(DEFAULT_CONFIG), ...saved,
+                 initialOrders: cloneConfig(DEFAULT_CONFIG.initialOrders) };
     } catch (err) {
         return cloneConfig(DEFAULT_CONFIG);
     }
@@ -2768,6 +2800,7 @@ function loadConfig() {
 
 function saveConfig() {
     try {
+        syncStockToConfig();
         localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(CONFIG));
         return true;
     } catch (err) {
@@ -3041,8 +3074,10 @@ function buildArchiveOrders() {
         });
         return {
             id: order.id, createdAt: order.time, status: order.status,
-            total: round2(items.reduce((sum, item) => sum + item.line, 0)),
-            modeText: order.modeText, summary: serializeItems(items, false),
+            total: typeof order.total === 'number' ? order.total : round2(items.reduce((sum, item) => sum + item.line, 0)),
+            modeText: order.modeText, table: order.table || '', note: order.note || '',
+            strategy: order.strategy || '正常价', saving: Number(order.saving || 0),
+            summary: order.summary || serializeItems(items, false),
             source: 'archive', stockApplied: true, items
         };
     });
@@ -3094,6 +3129,25 @@ function rebuildDerived() {
         if (!(name in inventory) && Number.isFinite(qty)) inventory[name] = qty;
     });
     buildArchiveOrders();
+}
+
+/* 只同步当前 CONFIG 仍在使用的生效原料，避免历史已删品类残留 */
+function activeInventory() {
+    const active = {};
+    Object.keys(INVENTORY_USE).forEach(name => {
+        if (name in inventory) active[name] = inventory[name];
+    });
+    return active;
+}
+
+/* 把实时库存写回 CONFIG，避免补货/扣减在重算派生时被旧快照覆盖 */
+function syncStockToConfig() {
+    CONFIG.categories.forEach(cat => {
+        if (cat.ingredientName in inventory) cat.stock = inventory[cat.ingredientName];
+        cat.toppings.forEach(t => {
+            if (t.name in inventory) t.stock = inventory[t.name];
+        });
+    });
 }
 
 function defaultSelection() {
@@ -3200,7 +3254,7 @@ const dateTime = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' +
     'T' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2);
 const modeLabel = () => orderInfo.mode === '桌号' ? '桌号 ' + orderInfo.table.trim() : orderInfo.mode;
 
-/* ==================== 点单实验室：与 Drink.calc_price() 模板方法同源 ==================== */
+/* ==================== 点单实验室：与 Drink::calcPrice() 模板方法同源 ==================== */
 function calcParts() {
     const parts = priceParts({ categoryName: sel.cat, size: sel.size, toppingNames: sel.tops });
     return {
@@ -3324,7 +3378,7 @@ function renderBreakdown() {
         <div class="brow"><span>数量</span><b>× ${sel.qty}</b></div>
         <div class="brow total"><span>预估小计</span><b>${money(p.line)}</b></div>`;
     $('#formulaLine').innerHTML =
-        `<span class="cm"># Drink.calc_price() · (基础价 + 加料) × 杯型系数</span><br>` +
+        `<span class="cm"># Drink::calcPrice() · (基础价 + 加料) × 杯型系数</span><br>` +
         `${p.formula} = <span class="kw">${p.unit.toFixed(2)}</span> ` +
         `<span class="cm">// 单杯</span>`;
 }
@@ -3366,7 +3420,7 @@ function renderPricingRules() {
     if (title) title.textContent = `一个模板方法，${CONFIG.categories.length} 类定价数据`;
     $('#pricingIntro').textContent =
         `单杯价格 = (基础价 + 所选加料加价之和) × 杯型系数（${medium.name} ${formatCoefficient(medium.coefficient)} / ${large.name} ${formatCoefficient(large.coefficient)}）；` +
-        '整单金额为各明细单杯价 × 数量之和。系数由基类统一实现，下表与 drink.py 中的实现一一对应。打开「编辑定价」即可修改表内数字。';
+        '整单金额为各明细单杯价 × 数量之和。系数由基类统一实现，下表与 drink.cpp 中的实现一一对应。打开「编辑定价」即可修改表内数字。';
 
     $('#pricingBody').innerHTML = CONFIG.categories.map(cat => {
         const nameCell = editing
@@ -3461,8 +3515,9 @@ function renderOrderFilePreview() {
     const box = $('#orderFileBox');
     if (!box) return;
     const lines = (CONFIG.initialOrders || []).map(order => {
-        const total = orderTotal(order.items || []);
-        return `<span class="gold">${escapeHtml(order.id)}</span>|${escapeHtml(order.time)}|<span class="ok">${escapeHtml(order.status)}</span>|${total.toFixed(2)}|${escapeHtml(serializeItems(order.items, false))}`;
+        const total = typeof order.total === 'number' ? order.total : orderTotal(order.items || []);
+        const summary = order.summary || serializeItems(order.items, false);
+        return `<span class="gold">${escapeHtml(order.id)}</span>|${escapeHtml(order.time)}|<span class="ok">${escapeHtml(order.status)}</span>|${total.toFixed(2)}|${escapeHtml(summary)}|${escapeHtml(order.strategy || '正常价')}|${Number(order.saving || 0).toFixed(2)}|${escapeHtml(order.modeText || '堂食')}|${escapeHtml(order.table || '')}|${escapeHtml(order.note || '')}`;
     }).join('\n');
     box.innerHTML = `<span class="ver">${escapeHtml(CONFIG.fileVersion)}</span>\n${lines}`;
 }
@@ -3766,7 +3821,7 @@ function initLab() {
         if (!/^\d+$/.test(raw) || Number(raw) < 1 || Number(raw) > 99) {
             inp.value = sel.qty;
             throwInputError(`数量须为 1-99 的整数：收到「${raw || '空'}」`,
-                '对应 src/models/order.py：OrderItem 校验 1 ≤ quantity ≤ 99，越界抛 InvalidQuantityException（继承 InvalidInputException）。');
+                '对应 cpp/models/order.cpp：OrderItem 校验 1 ≤ quantity ≤ 99，越界抛 InvalidQuantityException（继承 InvalidInputException）。');
             return;
         }
         sel.qty = Number(raw);
@@ -3833,7 +3888,7 @@ function initLab() {
         if (!/^\d+$/.test(raw) || Number(raw) < 1 || Number(raw) > 99) {
             inp.value = it.qty;
             throwInputError(`数量须为 1-99 的整数：收到「${raw || '空'}」`,
-                '对应 src/models/order.py：OrderItem 校验 1 ≤ quantity ≤ 99，越界抛 InvalidQuantityException（继承 InvalidInputException）。');
+                '对应 cpp/models/order.cpp：OrderItem 校验 1 ≤ quantity ≤ 99，越界抛 InvalidQuantityException（继承 InvalidInputException）。');
             return;
         }
         it.qty = Number(raw);
@@ -4178,7 +4233,7 @@ function applyImportedConfig(text) {
         saveConfig();
         rebuildDerived();
         renderConfigViews();
-        configMessage('导入成功：定价表、实验台与示例票据已同步刷新；导出 JSON 可用于回填 drink.py 与设计文档表格。', 'ok');
+        configMessage('导入成功：定价表、实验台与示例票据已同步刷新；导出 JSON 可用于回填 drink.cpp 与设计文档表格。', 'ok');
         toast('配置 JSON 已导入并同步到全部展示', 'ok');
     } catch (err) {
         const msg = err instanceof SyntaxError ? `JSON 格式不正确：${err.message}` : err.message;
@@ -4198,7 +4253,7 @@ function exportConfigJson() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    configMessage('已导出配置 JSON：按 categories / drinks 字段回填 drink.py 的 CATALOG 与设计文档定价表格。', 'ok');
+    configMessage('已导出配置 JSON：按 categories / drinks 字段回填 drink.cpp 的 catalog() 与设计文档定价表格。', 'ok');
     toast('配置 JSON 已导出', 'ok');
 }
 
@@ -4239,7 +4294,7 @@ function initConfigEditor() {
     });
 }
 
-/* ==================== 订单状态机：对照 order.py，并与点单实验室同步 ==================== */
+/* ==================== 订单状态机：对照 order.cpp，并与点单实验室同步 ==================== */
 const STATUS_TRANSITIONS = {
     '待支付': ['已支付', '已取消'],
     '已支付': ['已完成', '已取消'],
@@ -4322,7 +4377,7 @@ function transit(target) {
         const msg = `订单 ${FSM_ORDER_ID} 当前状态为「${fsmStatus}」，不能变更为「${target}」`;
         fsmLog(msg, 'err');
         showException('InvalidStateException', msg,
-            '状态变更必须经过 set_status() 校验，can_transit_to() 判定为非法时抛出异常，界面捕获后提示，程序继续运行。');
+            '状态变更必须经过 Order::setStatus() 校验，canTransitTo() 判定为非法时抛出异常，界面捕获后提示，程序继续运行。');
         toast(msg, 'err');
     }
 }
@@ -4362,7 +4417,7 @@ function showException(name, message, hint) {
 /* 点单页复用统一异常弹窗：R1 / R2 / R4 均归到 InvalidInputException 子类 */
 function throwInputError(message, hint) {
     showException('InvalidInputException', message,
-        hint || '对应 src/models/exceptions.py：InvalidInputException 为输入异常父类，界面捕获后弹窗提示，程序继续运行。');
+        hint || '对应 cpp/models/exceptions.h：InvalidInputException 为输入异常父类，界面捕获后弹窗提示，程序继续运行。');
     excLog('InvalidInputException', message);
     toast(`InvalidInputException：${message}`, 'err');
 }
@@ -4382,12 +4437,12 @@ function initExcDemo() {
         quantity: {
             name: 'InvalidInputException ← InvalidQuantityException',
             message: '数量须为 1-99 的整数：收到 0 杯，已被 OrderItem 拦截，输入框回退为 1。',
-            hint: '对应 src/models/order.py + exceptions.py：数量越界抛 InvalidQuantityException，它继承 InvalidInputException。'
+            hint: '对应 cpp/models/order.cpp + exceptions.h：数量越界抛 InvalidQuantityException，它继承 InvalidInputException。'
         },
         topping: {
             name: 'InvalidInputException ← IllegalToppingException',
             message: '每杯最多选择 3 种加料，已达上限；同一加料也不可重复勾选。',
-            hint: '对应 src/models/drink.py + exceptions.py：加料非法抛 IllegalToppingException，它继承 InvalidInputException。'
+            hint: '对应 cpp/models/drink.cpp + exceptions.h：加料非法抛 IllegalToppingException，它继承 InvalidInputException。'
         },
         stock: {
             name: 'OutOfStockException',
@@ -4397,7 +4452,7 @@ function initExcDemo() {
         missing: {
             name: 'OrderNotFoundException',
             message: '订单 ORD20000101000000000 不存在或已被删除，请刷新列表后重试。',
-            hint: '对应 src/models/order_manager.py：清空不存在的订单号时抛出，列表同步刷新。'
+            hint: '对应 cpp/models/order_manager.cpp：清空不存在的订单号时抛出，列表同步刷新。'
         }
     };
     $$('#view-orders [data-exc]').forEach(btn => {
@@ -4466,17 +4521,57 @@ function renderQuery() {
     }).join('');
 }
 
-/* ==================== 统计页：数据来自本次会话提交的订单 ==================== */
+/* ==================== 系统订单同步：GET /api/orders 读取 data/orders.txt ==================== */
+function parseOrderSummary(summary) {
+    return String(summary || '').split(/[、;]/).map(part => {
+        const seg = part.trim().split('×');
+        if (seg.length < 4) return null;
+        const name = seg[0], size = seg[1], qty = Number(seg[2]) || 1;
+        const tops = seg[3].split(',').map(t => t.trim()).filter(t => t && t !== '-');
+        const cat = CONFIG.categories.find(c => (c.drinks || []).some(d => d.name === name));
+        const coef = (CONFIG.sizes.find(s => s.name === size) || { coefficient: 1 }).coefficient;
+        const topSum = tops.reduce((s, t) => {
+            const found = cat && (cat.toppings || []).find(x => x.name === t);
+            return s + (found ? Number(found.price) : 0);
+        }, 0);
+        const unit = cat ? round2((Number(cat.basePrice) + topSum) * coef) : 0;
+        return { drink: name, catName: cat ? cat.name : '其他', size, qty, tops, unit, line: round2(unit * qty) };
+    }).filter(Boolean);
+}
+
+async function syncSystemOrders() {
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 2500);
+        const res = await fetch(BAT_SYNC_API + '/api/orders', { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.orders)) return;
+        CONFIG.initialOrders = data.orders.map(row => ({
+            id: row.id, time: String(row.time || '').replace('T', ' '), status: row.status,
+            modeText: row.mode || '堂食', table: row.table || '', note: row.note || '',
+            strategy: row.strategy || '正常价', saving: Number(row.saving || 0),
+            total: Number(row.total || 0), summary: row.summary || '',
+            items: parseOrderSummary(row.summary)
+        }));
+        buildArchiveOrders();
+        renderOrderFilePreview();
+        renderStats();
+        renderQuery();
+    } catch (_) { /* 同步服务未启动时保留离线默认订单 */ }
+}
+
+/* ==================== 统计页：系统订单经营快照 ==================== */
 function renderStats() {
     const ordersEl = $('#statOrders');
     if (!ordersEl) return;
-    const today = dateTime(new Date()).slice(0, 10);
-    const todays = orders.filter(o => String(o.createdAt).slice(0, 10) === today);
-    ordersEl.textContent = String(todays.length).padStart(2, '0');
-    $('#statSales').textContent = money(round2(todays.reduce((s, o) => s + o.total, 0)));
+    const source = ARCHIVE_ORDERS;
+    ordersEl.textContent = String(source.length).padStart(2, '0');
+    $('#statSales').textContent = money(round2(source.reduce((s, o) => s + Number(o.total || 0), 0)));
 
     const counts = {};
-    orders.forEach(o => (o.items || []).forEach(it => {
+    source.forEach(o => (o.items || []).forEach(it => {
         const cat = it.cat || '其他';
         counts[cat] = (counts[cat] || 0) + (it.qty || 1);
     }));
@@ -4494,18 +4589,17 @@ function renderStats() {
 }
 
 function showDailyOrders() {
-    const today = dateTime(new Date()).slice(0, 10);
-    const todays = orders.filter(o => String(o.createdAt).slice(0, 10) === today);
+    const list = ARCHIVE_ORDERS;
     const sub = $('#dailyOrdersSub');
     const body = $('#dailyOrdersBody');
     if (!sub || !body) return;
-    sub.textContent = `${today} · 共 ${todays.length} 笔订单`;
-    if (!todays.length) {
-        body.innerHTML = '<div class="empty"><b>今天还没有订单</b>到「点单实验室」提交订单后，点击这里即可逐笔查看。</div>';
+    sub.textContent = `系统订单 · 共 ${list.length} 笔订单`;
+    if (!list.length) {
+        body.innerHTML = '<div class="empty"><b>暂无系统订单</b>在桌面程序下单后，统计页会自动同步显示。</div>';
         openModal('dailyOrdersModal');
         return;
     }
-    body.innerHTML = todays.map((o, i) => {
+    body.innerHTML = list.map((o, i) => {
         const rows = (o.items || []).map(it => {
             const label = it.drink
                 ? `${it.drink} · ${it.size || ''} ×${it.qty}${it.tops && it.tops.length ? ' · ' + it.tops.join('、') : ''}${it.sugar ? ' · ' + it.sugar + '/' + (it.ice || '') : ''}`
@@ -4688,7 +4782,7 @@ function showView(view, first, anchor) {
         if (btn.dataset.view === view) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
     });
-    document.title = `${VIEW_TITLES[view]} · 喵咖小栈・点单系统 · MEOW COFFEE · ORDER SYSTEM`;
+    document.title = `${VIEW_TITLES[view]} · 猫咖小栈·点单系统 · MEOW COFFEE · ORDER SYSTEM`;
     if (view === 'pricing') animateBars();
     const active = $('#view-' + view);
     if (active) {
@@ -4948,12 +5042,8 @@ function initUI() {
     /* 复制路径与启动命令 */
     const copyBtn = $('#copyPath');
     if (copyBtn) copyBtn.addEventListener('click', copyProjectPath);
-    const cmdBtn = $('#copyLaunchCmd');
-    if (cmdBtn) cmdBtn.addEventListener('click', () => copyText('python main.py', '启动命令'));
     const batBtn = $('#copyBatPath');
     if (batBtn) batBtn.addEventListener('click', () => copyText(projectDir() + '\\启动咖啡店系统.bat', '启动脚本路径'));
-    const syncBtn = $('#copySyncCmd');
-    if (syncBtn) syncBtn.addEventListener('click', () => copyText('python "' + projectDir() + '\\bat_sync_server.py"', '同步服务启动命令'));
 }
 
 /* ---------- 一键同步定价 / 库存 / 订单信息到 bat ---------- */
@@ -5000,7 +5090,7 @@ function buildSyncedBat(stamp) {
     const sizeText = CONFIG.sizes.map(s => s.name + ' ' + formatCoefficient(s.coefficient)).join(' / ');
 
     add('@echo off');
-    add('title Coffee Shop Ordering System - Launcher');
+    add('title 猫咖小栈·点单系统 - Launcher');
     add('cd /d "%~dp0"');
     add('');
     add('rem === 由 本页面.html「一键同步到 bat」生成 ===');
@@ -5016,7 +5106,7 @@ function buildSyncedBat(stamp) {
     add('rem 饮品: ' + CONFIG.drinks.map(d => d.name).join('、'));
     add('');
     add('rem === 库存余量快照 ===');
-    Object.entries(inventory).forEach(([name, qty]) => {
+    Object.entries(activeInventory()).forEach(([name, qty]) => {
         add('set "STOCK_' + clean(name) + '=' + qty + '"');
     });
     add('');
@@ -5029,6 +5119,7 @@ function buildSyncedBat(stamp) {
     add('set "ORDER_SUBTOTAL=' + order.subtotal + '"');
     add('set "ORDER_SAVING=' + order.saving + '"');
     add('set "ORDER_TOTAL=' + order.total + '"');
+    add('set "ORDER_TIME=' + (stamp || batSyncStamp()) + '"');
     add('echo.');
     add('echo ============== 订单信息 ==============');
     add('echo   就餐方式 : ' + order.mode);
@@ -5037,6 +5128,7 @@ function buildSyncedBat(stamp) {
     add('echo   备注     : ' + (order.note || '-'));
     add('echo ============== 优惠与账单 ==============');
     add('echo   优惠策略 : ' + order.strategy);
+    add('echo   可选策略 : 正常价 / 会员价九折 / 时段价同品类第二杯半价（桌面程序可单选）');
     add('echo   优惠标签 : ' + order.promoLabel);
     add('echo   原价     : ¥' + order.subtotal);
     add('echo   优惠     : -¥' + order.saving);
@@ -5050,29 +5142,26 @@ function buildSyncedBat(stamp) {
     add('echo   ' + Object.entries(inventory).map(([name, qty]) => name + '=' + qty).join('  '));
     add('echo ======================================');
     add('');
-    add('if not exist "main.py" (');
-    add('    echo [ERROR] main.py not found. Keep this file in the same folder as main.py.');
+    add('set "EXE=%~dp0cpp\\bin\\CoffeeShopSystem.exe"');
+    add('if not exist "%EXE%" (');
+    add('    echo [INFO] Compiling C++ project...');
+    add('    call "%~dp0build_cpp.bat"');
+    add(')');
+    add('if not exist "%EXE%" (');
+    add('    echo [ERROR] CoffeeShopSystem.exe not found. Please check build_cpp.bat output.');
     add('    echo.');
     add('    pause');
     add('    exit /b 1');
     add(')');
-    add('');
-    add('where pythonw >nul 2>nul');
-    add('if not errorlevel 1 (');
-    add('    pythonw main.py');
-    add('    exit /b 0');
+    add('set "LAUNCHER=%~dp0cpp\\tools\\bg_launcher.ps1"');
+    add('if exist "%LAUNCHER%" (');
+    add('    powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%LAUNCHER%" "%~dp0"');
+    add('    if errorlevel 2 "%EXE%"');
+    add(') else (');
+    add('    set "SYNC=%~dp0cpp\\bin\\BatSyncServer.exe"');
+    add('    if exist "%SYNC%" start "" /B "%SYNC%"');
+    add('    "%EXE%"');
     add(')');
-    add('where python >nul 2>nul');
-    add('if not errorlevel 1 (');
-    add('    python main.py');
-    add('    exit /b 0');
-    add(')');
-    add('');
-    add('echo [ERROR] Python was not found. Please install Python 3.10 or newer,');
-    add('echo         then run: pip install -r requirements.txt');
-    add('echo.');
-    add('pause');
-    add('exit /b 1');
     return L.join('\r\n') + '\r\n';
 }
 
@@ -5129,9 +5218,9 @@ function initBatSync() {
                         total: Number(order.total),
                         time: stamp,
                         pricing: CONFIG.categories.map(c => c.name + ' ' + formatAmount(c.basePrice)),
-                        inventoryCount: Object.keys(inventory).length,
+                        inventoryCount: Object.keys(activeInventory()).length,
                         config: CONFIG,
-                        inventory: inventory
+                        inventory: activeInventory()
                     }
                 })
             });
@@ -5143,7 +5232,7 @@ function initBatSync() {
             setTimeout(() => { btn.textContent = original; }, 2200);
         } catch (err) {
             btn.textContent = '✗ 同步失败';
-            toast('原地更新失败：请先运行 python "' + projectDir() + '\\bat_sync_server.py"，再点同步', 'err');
+            toast('原地更新失败：请先双击「启动咖啡店系统.bat」自动拉起同步服务（127.0.0.1:8765），再点同步', 'err');
             setTimeout(() => { btn.textContent = original; }, 2600);
         } finally {
             btn.disabled = false;
@@ -5186,6 +5275,9 @@ initQuery();
 initRouter();
 initUI();
 initBatSync();
+syncSystemOrders();
+setInterval(syncSystemOrders, 3000);
+window.addEventListener('focus', syncSystemOrders);
 </script>
 </body>
 </html>
